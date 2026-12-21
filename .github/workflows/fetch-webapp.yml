@@ -1,0 +1,28 @@
+name: Fetch OneFootball TV webapp (evidence)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download webapp bundle
+        run: bash scripts/fetch_webapp.sh
+      - name: Extract endpoints
+        run: python3 scripts/extract_webapp_endpoints.py
+      - name: Commit evidence
+        run: |
+          git config user.name "arena-re-bot"
+          git config user.email "arena-re-bot@users.noreply.github.com"
+          git add re_artifacts/webapp/raw re_artifacts/webapp/hosts.txt re_artifacts/webapp/endpoints.txt re_artifacts/webapp/chunk_map.json re_artifacts/meta/webapp_bundle.sha256 || true
+          if git diff --cached --quiet; then echo "no changes"; else
+            git commit -m "chore(re): fetch OneFootball TV webapp bundle (evidence, automated)"
+            git push
+          fi
+      - name: Summary
+        run: |
+          echo "## Webapp fetch summary" >> "$GITHUB_STEP_SUMMARY"
+          wc -c re_artifacts/webapp/raw/static/js/* re_artifacts/webapp/endpoints.txt re_artifacts/webapp/hosts.txt 2>/dev/null | head -n 40 >> "$GITHUB_STEP_SUMMARY" || true
+          head -n 80 re_artifacts/webapp/hosts.txt >> "$GITHUB_STEP_SUMMARY" || true
