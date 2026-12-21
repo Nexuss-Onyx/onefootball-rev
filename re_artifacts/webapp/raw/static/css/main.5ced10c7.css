@@ -1,0 +1,64 @@
+.fxm-logger-overlay {
+  z-index: 999;
+  color: #fff;
+  max-height: 80%;
+  max-width: 40%;
+  min-height: 300px;
+  min-width: 400px;
+  pointer-events: none;
+  background-color: rgba(0, 0, 0, .5);
+  border: 1px solid #000;
+  font-family: sans-serif;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  overflow: hidden;
+}
+
+.fxm-logger-overlay .message {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  border-bottom: 1px solid #a9a9a9;
+  padding: 3px 10px;
+  font-size: 14px;
+}
+
+.fxm-logger-overlay .message:last-child {
+  border-bottom: none;
+}
+
+.fxm-logger-overlay .message .bullet {
+  color: #000;
+  background-color: #d3d3d3;
+  border-radius: 5px;
+  margin-right: 8px;
+  padding: 1px 5px;
+  font-size: 12px;
+  font-weight: bold;
+  display: inline;
+}
+
+.fxm-logger-overlay .message .text {
+  text-shadow: 0 0 2px #000;
+  -ms-word-break: break-word;
+  word-break: break-word;
+  display: inline;
+}
+
+.fxm-logger-overlay .info .bullet {
+  background-color: #1ad4ea;
+}
+
+.fxm-logger-overlay .warn .bullet {
+  background-color: #ffc107;
+}
+
+.fxm-logger-overlay .error .bullet {
+  background-color: #e93748;
+}
+
+.fxm-logger-overlay .debug .bullet {
+  background-color: #ce94ff;
+}
+
