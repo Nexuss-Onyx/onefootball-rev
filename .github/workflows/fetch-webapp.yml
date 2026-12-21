@@ -1,6 +1,11 @@
 name: Fetch OneFootball TV webapp (evidence)
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/fetch_webapp.sh'
+      - 'scripts/extract_webapp_endpoints.py'
+      - '.github/workflows/fetch-webapp.yml'
 permissions:
   contents: write
 jobs:
