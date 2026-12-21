@@ -1,0 +1,10 @@
+activitie	com.android.billingclient.api.ProxyBillingActivity
+activitie	com.android.billingclient.api.ProxyBillingActivityV2
+activitie	com.google.android.gms.common.api.GoogleApiActivity
+activitie	com.google.android.tv.ads.controls.FallbackImageActivity
+activitie	de.motain.iliga.MainActivity
+service	com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
+service	com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+receiver	com.amazon.device.iap.ResponseReceiver
+receiver	com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
+provider	androidx.startup.InitializationProvider

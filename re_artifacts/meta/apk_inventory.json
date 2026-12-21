@@ -1,0 +1,46 @@
+{
+  "apk": "OneFootball.apk",
+  "package": "de.motain.iliga",
+  "version_name": "1.6.3",
+  "version_code": "2010603900",
+  "min_sdk": "25",
+  "target_sdk": "35",
+  "permissions": [
+    "android.permission.ACCESS_ADSERVICES_AD_ID",
+    "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.AD_SERVICES_CONFIG",
+    "android.permission.INTERNET",
+    "com.android.vending.BILLING",
+    "com.google.android.gms.permission.AD_ID",
+    "de.motain.iliga.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "activities": [
+    "com.android.billingclient.api.ProxyBillingActivity",
+    "com.android.billingclient.api.ProxyBillingActivityV2",
+    "com.google.android.gms.common.api.GoogleApiActivity",
+    "com.google.android.tv.ads.controls.FallbackImageActivity",
+    "de.motain.iliga.MainActivity"
+  ],
+  "services": [
+    "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
+    "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+  ],
+  "receivers": [
+    "com.amazon.device.iap.ResponseReceiver",
+    "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+  ],
+  "providers": [
+    "androidx.startup.InitializationProvider"
+  ],
+  "dex_files": [
+    "classes.dex",
+    "classes2.dex",
+    "classes3.dex"
+  ],
+  "native_libs": [],
+  "assets": [
+    "assets/dexopt/baseline.prof",
+    "assets/dexopt/baseline.profm"
+  ]
+}
