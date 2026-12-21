@@ -2,3 +2,11 @@ Python 3.12.3
 ---
 androguard 4.1.4
 capstone 5.0.7
+
+--- measured in analysis sandbox 2026-12-21 (Arena agent; appended, baseline above preserved) ---
+Python 3.11.2 (sandbox python3)
+androguard 4.1.4 (venv: /tmp/venv, pip install androguard==4.1.4)
+jadx: NOT AVAILABLE (no JDK in sandbox; snippets generated with androguard Dalvik disassembly via scripts/dump_snippets.py)
+apktool/aapt/frida/mitmproxy/adb: NOT AVAILABLE in sandbox (runtime capture BLOCKED, see reports/RUNTIME_CAPTURE_GUIDE.md)
+curl 7.88.1 (sandbox egress: allowlisted hosts only; tvapp.onefootball.com TLS reset — webapp fetched via GitHub Actions instead)
+GitHub Actions run 50803791290 (.github/workflows/fetch-webapp.yml) — bundle fetch evidence commit d0e06e2

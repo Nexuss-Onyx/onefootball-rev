@@ -1,0 +1,114 @@
+// PlayerExo.initPlayer - ExoPlayer.Builder with DefaultTrackSelector(minVideoSize 1279x719), DefaultMediaSourceFactory(CustomDataSourceFactory), optional ImaAdsLoader (5s preload/VAST timeouts), AudioAttributes media/movie
+// Class: Lde/motain/iliga/exolib/PlayerExo;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: useIMASDK=true in this app (MainActivity passes 1).
+
+=== Lde/motain/iliga/exolib/PlayerExo; -> initPlayer()V access=public final
+  new-instance         v0, Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector;
+  iget-object          v1, v7, Lde/motain/iliga/exolib/PlayerExo;->con Landroid/content/Context;
+  invoke-direct        v0, v1, Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector;-><init>(Landroid/content/Context;)V
+  iput-object          v0, v7, Lde/motain/iliga/exolib/PlayerExo;->trackSelector Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector;
+  new-instance         v0, Landroidx/media3/exoplayer/ExoPlayer$Builder;
+  iget-object          v1, v7, Lde/motain/iliga/exolib/PlayerExo;->con Landroid/content/Context;
+  invoke-direct        v0, v1, Landroidx/media3/exoplayer/ExoPlayer$Builder;-><init>(Landroid/content/Context;)V
+  iget-object          v1, v7, Lde/motain/iliga/exolib/PlayerExo;->trackSelector Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector;
+  invoke-static        v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  check-cast           v1, Landroidx/media3/exoplayer/trackselection/TrackSelector;
+  invoke-virtual       v0, v1, Landroidx/media3/exoplayer/ExoPlayer$Builder;->setTrackSelector(Landroidx/media3/exoplayer/trackselection/TrackSelector;)Landroidx/media3/exoplayer/ExoPlayer$Builder;
+  move-result-object   v0
+  const-string         v1, "setTrackSelector(...)"
+  invoke-static        v0, v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  new-instance         v1, Lde/motain/iliga/exolib/CustomDataSourceFactory;
+  iget-object          v2, v7, Lde/motain/iliga/exolib/PlayerExo;->con Landroid/content/Context;
+  invoke-direct        v1, v2, Lde/motain/iliga/exolib/CustomDataSourceFactory;-><init>(Landroid/content/Context;)V
+  new-instance         v2, Landroidx/media3/exoplayer/source/DefaultMediaSourceFactory;
+  check-cast           v1, Landroidx/media3/datasource/DataSource$Factory;
+  invoke-direct        v2, v1, Landroidx/media3/exoplayer/source/DefaultMediaSourceFactory;-><init>(Landroidx/media3/datasource/DataSource$Factory;)V
+  iput-object          v2, v7, Lde/motain/iliga/exolib/PlayerExo;->mediaSourceFactory Landroidx/media3/exoplayer/source/DefaultMediaSourceFactory;
+  iget-boolean         v1, v7, Lde/motain/iliga/exolib/PlayerExo;->useIMASDK Z
+  const/4              v2, 0
+  const-string         v3, "mediaSourceFactory"
+  if-eqz               v1, +041h
+  new-instance         v1, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda12;
+  invoke-direct        v1, v7, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda12;-><init>(Lde/motain/iliga/exolib/PlayerExo;)V
+  new-instance         v4, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda13;
+  invoke-direct        v4, v7, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda13;-><init>(Lde/motain/iliga/exolib/PlayerExo;)V
+  new-instance         v5, Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;
+  iget-object          v6, v7, Lde/motain/iliga/exolib/PlayerExo;->con Landroid/content/Context;
+  invoke-direct        v5, v6, Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;-><init>(Landroid/content/Context;)V
+  invoke-virtual       v5, v1, Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;->setAdEventListener(Lcom/google/ads/interactivemedia/v3/api/AdEvent$AdEventListener;)Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;
+  move-result-object   v1
+  invoke-virtual       v1, v4, Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;->setAdErrorListener(Lcom/google/ads/interactivemedia/v3/api/AdErrorEvent$AdErrorListener;)Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;
+  move-result-object   v1
+  const-wide/16        v4, 5000
+  invoke-virtual       v1, v4, v5, Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;->setAdPreloadTimeoutMs(J)Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;
+  move-result-object   v1
+  const/16             v4, 5000
+  invoke-virtual       v1, v4, Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;->setVastLoadTimeoutMs(I)Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;
+  move-result-object   v1
+  invoke-virtual       v1, Landroidx/media3/exoplayer/ima/ImaAdsLoader$Builder;->build()Landroidx/media3/exoplayer/ima/ImaAdsLoader;
+  move-result-object   v1
+  iput-object          v1, v7, Lde/motain/iliga/exolib/PlayerExo;->adsLoader Landroidx/media3/exoplayer/ima/ImaAdsLoader;
+  iget-object          v1, v7, Lde/motain/iliga/exolib/PlayerExo;->mediaSourceFactory Landroidx/media3/exoplayer/source/DefaultMediaSourceFactory;
+  if-nez               v1, +006h
+  invoke-static        v3, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+  move-object          v1, v2
+  new-instance         v4, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda14;
+  invoke-direct        v4, v7, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda14;-><init>(Lde/motain/iliga/exolib/PlayerExo;)V
+  iget-object          v5, v7, Lde/motain/iliga/exolib/PlayerExo;->playerView Landroidx/media3/ui/PlayerView;
+  check-cast           v5, Landroidx/media3/common/AdViewProvider;
+  invoke-virtual       v1, v4, v5, Landroidx/media3/exoplayer/source/DefaultMediaSourceFactory;->setLocalAdInsertionComponents(Landroidx/media3/exoplayer/source/ads/AdsLoader$Provider; Landroidx/media3/common/AdViewProvider;)Landroidx/media3/exoplayer/source/DefaultMediaSourceFactory;
+  iget-object          v1, v7, Lde/motain/iliga/exolib/PlayerExo;->mediaSourceFactory Landroidx/media3/exoplayer/source/DefaultMediaSourceFactory;
+  if-nez               v1, +006h
+  invoke-static        v3, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+  goto                 +2h
+  move-object          v2, v1
+  check-cast           v2, Landroidx/media3/exoplayer/source/MediaSource$Factory;
+  invoke-virtual       v0, v2, Landroidx/media3/exoplayer/ExoPlayer$Builder;->setMediaSourceFactory(Landroidx/media3/exoplayer/source/MediaSource$Factory;)Landroidx/media3/exoplayer/ExoPlayer$Builder;
+  invoke-virtual       v0, Landroidx/media3/exoplayer/ExoPlayer$Builder;->build()Landroidx/media3/exoplayer/ExoPlayer;
+  move-result-object   v0
+  iput-object          v0, v7, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  iget-object          v1, v7, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  invoke-static        v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-interface     v1, Landroidx/media3/exoplayer/ExoPlayer;->getTrackSelectionParameters()Landroidx/media3/common/TrackSelectionParameters;
+  move-result-object   v1
+  invoke-virtual       v1, Landroidx/media3/common/TrackSelectionParameters;->buildUpon()Landroidx/media3/common/TrackSelectionParameters$Builder;
+  move-result-object   v1
+  const/16             v2, 1279
+  const/16             v3, 719
+  invoke-virtual       v1, v2, v3, Landroidx/media3/common/TrackSelectionParameters$Builder;->setMinVideoSize(I I)Landroidx/media3/common/TrackSelectionParameters$Builder;
+  move-result-object   v1
+  invoke-virtual       v1, Landroidx/media3/common/TrackSelectionParameters$Builder;->build()Landroidx/media3/common/TrackSelectionParameters;
+  move-result-object   v1
+  invoke-interface     v0, v1, Landroidx/media3/exoplayer/ExoPlayer;->setTrackSelectionParameters(Landroidx/media3/common/TrackSelectionParameters;)V
+  iget-boolean         v0, v7, Lde/motain/iliga/exolib/PlayerExo;->useIMASDK Z
+  if-eqz               v0, +00dh
+  iget-object          v0, v7, Lde/motain/iliga/exolib/PlayerExo;->adsLoader Landroidx/media3/exoplayer/ima/ImaAdsLoader;
+  if-eqz               v0, +009h
+  iget-object          v1, v7, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  check-cast           v1, Landroidx/media3/common/Player;
+  invoke-virtual       v0, v1, Landroidx/media3/exoplayer/ima/ImaAdsLoader;->setPlayer(Landroidx/media3/common/Player;)V
+  new-instance         v0, Landroidx/media3/common/AudioAttributes$Builder;
+  invoke-direct        v0, Landroidx/media3/common/AudioAttributes$Builder;-><init>()V
+  const/4              v1, 1
+  invoke-virtual       v0, v1, Landroidx/media3/common/AudioAttributes$Builder;->setUsage(I)Landroidx/media3/common/AudioAttributes$Builder;
+  move-result-object   v0
+  const/4              v2, 3
+  invoke-virtual       v0, v2, Landroidx/media3/common/AudioAttributes$Builder;->setContentType(I)Landroidx/media3/common/AudioAttributes$Builder;
+  move-result-object   v0
+  invoke-virtual       v0, Landroidx/media3/common/AudioAttributes$Builder;->build()Landroidx/media3/common/AudioAttributes;
+  move-result-object   v0
+  const-string         v2, "build(...)"
+  invoke-static        v0, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v2, v7, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  if-eqz               v2, +005h
+  invoke-interface     v2, v0, v1, Landroidx/media3/exoplayer/ExoPlayer;->setAudioAttributes(Landroidx/media3/common/AudioAttributes; Z)V
+  iget-object          v0, v7, Lde/motain/iliga/exolib/PlayerExo;->playerView Landroidx/media3/ui/PlayerView;
+  iget-object          v1, v7, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  check-cast           v1, Landroidx/media3/common/Player;
+  invoke-virtual       v0, v1, Landroidx/media3/ui/PlayerView;->setPlayer(Landroidx/media3/common/Player;)V
+  iget-object          v0, v7, Lde/motain/iliga/exolib/PlayerExo;->inter Lde/motain/iliga/exolib/PlayerExoWebAppInterface;
+  invoke-virtual       v0, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->addListeners()V
+  return-void          

@@ -1,0 +1,57 @@
+// PlayerExoWebAppInterface.loadSource$lambda$3 + loadMedia$lambda$4 - JS source string -> PlayerExo.loadVideoUrl, showView, play/saveMediaItem; loadMedia -> PlayerExo.loadMediaItem(saved MediaItem or empty)
+// Class: Lde/motain/iliga/exolib/PlayerExoWebAppInterface;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: initExo() lazily creates PlayerExo.
+
+=== Lde/motain/iliga/exolib/PlayerExoWebAppInterface; -> loadMedia$lambda$4(Lde/motain/iliga/exolib/PlayerExoWebAppInterface; Z)V access=private static final
+  const-string         v0, "this$0"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-boolean         v0, v3, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->shouldSaveMI Z
+  if-eqz               v0, +00ch
+  iget-object          v0, v3, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->exo Lde/motain/iliga/exolib/PlayerExo;
+  if-eqz               v0, +011h
+  iget-object          v1, v3, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->mediaItem Landroidx/media3/common/MediaItem;
+  invoke-virtual       v0, v1, Lde/motain/iliga/exolib/PlayerExo;->loadMediaItem(Landroidx/media3/common/MediaItem;)V
+  goto                 +ah
+  iget-object          v0, v3, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->exo Lde/motain/iliga/exolib/PlayerExo;
+  if-eqz               v0, +007h
+  const/4              v1, 1
+  const/4              v2, 0
+  invoke-static        v0, v2, v1, v2, Lde/motain/iliga/exolib/PlayerExo;->loadMediaItem$default(Lde/motain/iliga/exolib/PlayerExo; Landroidx/media3/common/MediaItem; I Ljava/lang/Object;)V
+  if-eqz               v4, +005h
+  invoke-virtual       v3, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->play()V
+  invoke-virtual       v3, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->saveMediaItem()V
+  return-void          
+
+=== Lde/motain/iliga/exolib/PlayerExoWebAppInterface; -> loadSource$lambda$3(Lde/motain/iliga/exolib/PlayerExoWebAppInterface; Z Ljava/lang/String; Z)V access=private static final
+  const-string         v0, "this$0"
+  invoke-static        v2, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "$source"
+  invoke-static        v4, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v0, v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->exo Lde/motain/iliga/exolib/PlayerExo;
+  const/4              v1, 0
+  if-eqz               v0, +007h
+  invoke-virtual       v0, Lde/motain/iliga/exolib/PlayerExo;->getPlayer()Landroidx/media3/exoplayer/ExoPlayer;
+  move-result-object   v0
+  goto                 +2h
+  move-object          v0, v1
+  if-nez               v0, +005h
+  invoke-direct        v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->initExo()V
+  iput-boolean         v3, v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->shouldSaveMI Z
+  if-eqz               v3, +004h
+  iput-object          v1, v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->mediaItem Landroidx/media3/common/MediaItem;
+  iget-boolean         v3, v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->isPreferred Z
+  if-eqz               v3, +004h
+  iget-object          v1, v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->currentAudioTrack Ljava/lang/String;
+  invoke-virtual       v2, v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->setAudioTrack(Ljava/lang/String;)V
+  iget-object          v3, v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->exo Lde/motain/iliga/exolib/PlayerExo;
+  if-eqz               v3, +005h
+  invoke-virtual       v3, v4, Lde/motain/iliga/exolib/PlayerExo;->loadVideoUrl(Ljava/lang/String;)V
+  iget-object          v3, v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->exo Lde/motain/iliga/exolib/PlayerExo;
+  if-eqz               v3, +005h
+  invoke-virtual       v3, Lde/motain/iliga/exolib/PlayerExo;->showView()V
+  if-eqz               v5, +008h
+  invoke-virtual       v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->play()V
+  invoke-virtual       v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->saveMediaItem()V
+  return-void          

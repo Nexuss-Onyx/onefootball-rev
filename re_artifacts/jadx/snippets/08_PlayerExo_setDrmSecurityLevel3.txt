@@ -1,0 +1,103 @@
+// PlayerExo.setDrmSecurityLevel3$lambda$8 - FrameworkMediaDrm.newInstance(scheme), setPropertyString('securityLevel','L3'), DefaultDrmSessionManager.Builder(setUuidAndExoMediaDrmProvider, playClearSamplesWithoutKeys, multiSession from MediaItem, useDrmSessionsForClearContent(0,1?) , sessionKeepalive 604800000ms, keyRequestParameters=licenseRequestHeaders), HttpMediaDrmCallback(licenseUri)+setKeyRequestProperty per header
+// Class: Lde/motain/iliga/exolib/PlayerExo;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: Provider reads licenseUri/headers/scheme/multiSession from the MediaItem DrmConfiguration.
+
+=== Lde/motain/iliga/exolib/PlayerExo; -> setDrmSecurityLevel3()V access=private final
+  iget-object          v0, v2, Lde/motain/iliga/exolib/PlayerExo;->mediaSourceFactory Landroidx/media3/exoplayer/source/DefaultMediaSourceFactory;
+  if-nez               v0, +008h
+  const-string         v0, "mediaSourceFactory"
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+  const/4              v0, 0
+  new-instance         v1, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda16;
+  invoke-direct        v1, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda16;-><init>()V
+  invoke-virtual       v0, v1, Landroidx/media3/exoplayer/source/DefaultMediaSourceFactory;->setDrmSessionManagerProvider(Landroidx/media3/exoplayer/drm/DrmSessionManagerProvider;)Landroidx/media3/exoplayer/source/DefaultMediaSourceFactory;
+  return-void          
+
+=== Lde/motain/iliga/exolib/PlayerExo; -> setDrmSecurityLevel3$lambda$8(Landroidx/media3/common/MediaItem;)Landroidx/media3/exoplayer/drm/DrmSessionManager; access=private static final
+  const-string         v0, "mediaItem"
+  invoke-static        v7, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  new-instance         v0, Ljava/util/LinkedHashMap;
+  invoke-direct        v0, Ljava/util/LinkedHashMap;-><init>()V
+  check-cast           v0, Ljava/util/Map;
+  sget-object          v1, Landroidx/media3/common/C;->WIDEVINE_UUID Ljava/util/UUID;
+  const-string         v2, "WIDEVINE_UUID"
+  invoke-static        v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v7, v7, Landroidx/media3/common/MediaItem;->localConfiguration Landroidx/media3/common/MediaItem$LocalConfiguration;
+  if-eqz               v7, +017h
+  iget-object          v7, v7, Landroidx/media3/common/MediaItem$LocalConfiguration;->drmConfiguration Landroidx/media3/common/MediaItem$DrmConfiguration;
+  if-eqz               v7, +013h
+  iget-object          v0, v7, Landroidx/media3/common/MediaItem$DrmConfiguration;->licenseUri Landroid/net/Uri;
+  invoke-static        v0, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+  move-result-object   v0
+  iget-object          v1, v7, Landroidx/media3/common/MediaItem$DrmConfiguration;->licenseRequestHeaders Lcom/google/common/collect/ImmutableMap;
+  iget-boolean         v2, v7, Landroidx/media3/common/MediaItem$DrmConfiguration;->multiSession Z
+  iget-object          v7, v7, Landroidx/media3/common/MediaItem$DrmConfiguration;->scheme Ljava/util/UUID;
+  move-object          v6, v1
+  move-object          v1, v7
+  move-object          v7, v0
+  move-object          v0, v6
+  goto                 +4h
+  const-string         v7, ""
+  const/4              v2, 0
+  invoke-static        v1, Landroidx/media3/exoplayer/drm/FrameworkMediaDrm;->newInstance(Ljava/util/UUID;)Landroidx/media3/exoplayer/drm/FrameworkMediaDrm;
+  move-result-object   v3
+  const-string         v4, "newInstance(...)"
+  invoke-static        v3, v4, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v4, "securityLevel"
+  const-string         v5, "L3"
+  invoke-virtual       v3, v4, v5, Landroidx/media3/exoplayer/drm/FrameworkMediaDrm;->setPropertyString(Ljava/lang/String; Ljava/lang/String;)V
+  new-instance         v4, Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;
+  invoke-direct        v4, Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;-><init>()V
+  new-instance         v5, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda8;
+  invoke-direct        v5, v3, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda8;-><init>(Landroidx/media3/exoplayer/drm/FrameworkMediaDrm;)V
+  invoke-virtual       v4, v1, v5, Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;->setUuidAndExoMediaDrmProvider(Ljava/util/UUID; Landroidx/media3/exoplayer/drm/ExoMediaDrm$Provider;)Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;
+  move-result-object   v1
+  const/4              v3, 1
+  invoke-virtual       v1, v3, Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;->setPlayClearSamplesWithoutKeys(Z)Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;
+  move-result-object   v1
+  invoke-virtual       v1, v2, Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;->setMultiSession(Z)Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;
+  move-result-object   v1
+  const/4              v2, 2
+  filled-new-array     v3, v2, [I
+  move-result-object   v2
+  invoke-virtual       v1, v2, Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;->setUseDrmSessionsForClearContent([I)Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;
+  move-result-object   v1
+  const-wide/32        v2, 604800000
+  invoke-virtual       v1, v2, v3, Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;->setSessionKeepaliveMs(J)Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;
+  move-result-object   v1
+  check-cast           v0, Ljava/util/Map;
+  invoke-virtual       v1, v0, Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;->setKeyRequestParameters(Ljava/util/Map;)Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;
+  move-result-object   v1
+  const-string         v2, "setKeyRequestParameters(...)"
+  invoke-static        v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  new-instance         v2, Landroidx/media3/datasource/DefaultHttpDataSource$Factory;
+  invoke-direct        v2, Landroidx/media3/datasource/DefaultHttpDataSource$Factory;-><init>()V
+  check-cast           v2, Landroidx/media3/datasource/HttpDataSource$Factory;
+  new-instance         v3, Landroidx/media3/exoplayer/drm/HttpMediaDrmCallback;
+  check-cast           v2, Landroidx/media3/datasource/DataSource$Factory;
+  invoke-direct        v3, v7, v2, Landroidx/media3/exoplayer/drm/HttpMediaDrmCallback;-><init>(Ljava/lang/String; Landroidx/media3/datasource/DataSource$Factory;)V
+  invoke-interface     v0, Ljava/util/Map;->entrySet()Ljava/util/Set;
+  move-result-object   v7
+  invoke-interface     v7, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+  move-result-object   v7
+  invoke-interface     v7, Ljava/util/Iterator;->hasNext()Z
+  move-result          v0
+  if-eqz               v0, +018h
+  invoke-interface     v7, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  move-result-object   v0
+  check-cast           v0, Ljava/util/Map$Entry;
+  invoke-interface     v0, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+  move-result-object   v2
+  check-cast           v2, Ljava/lang/String;
+  invoke-interface     v0, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+  move-result-object   v0
+  check-cast           v0, Ljava/lang/String;
+  invoke-virtual       v3, v2, v0, Landroidx/media3/exoplayer/drm/HttpMediaDrmCallback;->setKeyRequestProperty(Ljava/lang/String; Ljava/lang/String;)V
+  goto                 -1bh
+  check-cast           v3, Landroidx/media3/exoplayer/drm/MediaDrmCallback;
+  invoke-virtual       v1, v3, Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager$Builder;->build(Landroidx/media3/exoplayer/drm/MediaDrmCallback;)Landroidx/media3/exoplayer/drm/DefaultDrmSessionManager;
+  move-result-object   v7
+  check-cast           v7, Landroidx/media3/exoplayer/drm/DrmSessionManager;
+  return-object        v7

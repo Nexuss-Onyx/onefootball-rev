@@ -1,0 +1,75 @@
+// IAP JS bridges: AndroidIAP.<init> registers 'AndroidIAP' (Google Billing), IapInterface.<init> registers 'AmazonIAP', AmazonIAPHelper.<init> registers 'AmazonIAPHelper'
+// Class: Lcom/foxxum/androidiap/AndroidIAP;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: See snippet 15 table for @JavascriptInterface methods of each bridge object.
+
+=== Lcom/foxxum/androidiap/AndroidIAP; -> <init>(Landroid/app/Activity; Landroid/webkit/WebView;)V access=public constructor
+  const-string         v0, "activity"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "webView"
+  invoke-static        v4, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  invoke-direct        v2, Ljava/lang/Object;-><init>()V
+  iput-object          v3, v2, Lcom/foxxum/androidiap/AndroidIAP;->activity Landroid/app/Activity;
+  iput-object          v4, v2, Lcom/foxxum/androidiap/AndroidIAP;->webView Landroid/webkit/WebView;
+  const-string         v0, "AndroidIAP"
+  iput-object          v0, v2, Lcom/foxxum/androidiap/AndroidIAP;->TAG Ljava/lang/String;
+  new-instance         v1, Lcom/foxxum/androidiap/EventSender$Sender;
+  invoke-direct        v1, v3, v4, Lcom/foxxum/androidiap/EventSender$Sender;-><init>(Landroid/app/Activity; Landroid/webkit/WebView;)V
+  iput-object          v1, v2, Lcom/foxxum/androidiap/AndroidIAP;->sender Lcom/foxxum/androidiap/EventSender$Sender;
+  const-string         v1, ""
+  iput-object          v1, v2, Lcom/foxxum/androidiap/AndroidIAP;->priceValue Ljava/lang/String;
+  iput-object          v1, v2, Lcom/foxxum/androidiap/AndroidIAP;->priceCurrency Ljava/lang/String;
+  iput-object          v1, v2, Lcom/foxxum/androidiap/AndroidIAP;->priceSymbol Ljava/lang/String;
+  new-instance         v1, Lcom/foxxum/androidiap/AndroidIAP$$ExternalSyntheticLambda1;
+  invoke-direct        v1, v2, Lcom/foxxum/androidiap/AndroidIAP$$ExternalSyntheticLambda1;-><init>(Lcom/foxxum/androidiap/AndroidIAP;)V
+  iput-object          v1, v2, Lcom/foxxum/androidiap/AndroidIAP;->purchasesUpdatedListener Lcom/android/billingclient/api/PurchasesUpdatedListener;
+  check-cast           v3, Landroid/content/Context;
+  invoke-static        v3, Lcom/android/billingclient/api/BillingClient;->newBuilder(Landroid/content/Context;)Lcom/android/billingclient/api/BillingClient$Builder;
+  move-result-object   v3
+  invoke-virtual       v3, v1, Lcom/android/billingclient/api/BillingClient$Builder;->setListener(Lcom/android/billingclient/api/PurchasesUpdatedListener;)Lcom/android/billingclient/api/BillingClient$Builder;
+  move-result-object   v3
+  invoke-static        Lcom/android/billingclient/api/PendingPurchasesParams;->newBuilder()Lcom/android/billingclient/api/PendingPurchasesParams$Builder;
+  move-result-object   v1
+  invoke-virtual       v1, Lcom/android/billingclient/api/PendingPurchasesParams$Builder;->enableOneTimeProducts()Lcom/android/billingclient/api/PendingPurchasesParams$Builder;
+  move-result-object   v1
+  invoke-virtual       v1, Lcom/android/billingclient/api/PendingPurchasesParams$Builder;->build()Lcom/android/billingclient/api/PendingPurchasesParams;
+  move-result-object   v1
+  invoke-virtual       v3, v1, Lcom/android/billingclient/api/BillingClient$Builder;->enablePendingPurchases(Lcom/android/billingclient/api/PendingPurchasesParams;)Lcom/android/billingclient/api/BillingClient$Builder;
+  move-result-object   v3
+  invoke-virtual       v3, Lcom/android/billingclient/api/BillingClient$Builder;->build()Lcom/android/billingclient/api/BillingClient;
+  move-result-object   v3
+  const-string         v1, "build(...)"
+  invoke-static        v3, v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  iput-object          v3, v2, Lcom/foxxum/androidiap/AndroidIAP;->billingClient Lcom/android/billingclient/api/BillingClient;
+  const/4              v3, 0
+  invoke-virtual       v4, v3, Landroid/webkit/WebView;->setBackgroundColor(I)V
+  invoke-virtual       v4, v2, v0, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object; Ljava/lang/String;)V
+  return-void          
+
+=== Lcom/foxxum/amazoniap/IapInterface; -> <init>(Landroid/content/Context; Landroid/webkit/WebView;)V access=public constructor
+  const-string         v0, "mContext"
+  invoke-static        v2, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "webView"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  invoke-direct        v1, Ljava/lang/Object;-><init>()V
+  iput-object          v3, v1, Lcom/foxxum/amazoniap/IapInterface;->webView Landroid/webkit/WebView;
+  check-cast           v2, Landroid/app/Activity;
+  iput-object          v2, v1, Lcom/foxxum/amazoniap/IapInterface;->mCon Landroid/app/Activity;
+  const/4              v2, 0
+  invoke-virtual       v3, v2, Landroid/webkit/WebView;->setBackgroundColor(I)V
+  const-string         v2, "AmazonIAP"
+  invoke-virtual       v3, v1, v2, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object; Ljava/lang/String;)V
+  return-void          
+
+=== Lde/motain/iliga/AmazonIAPHelper; -> <init>(Landroid/app/Activity; Landroid/webkit/WebView;)V access=public constructor
+  const-string         v0, "activity"
+  invoke-static        v2, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "webView"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  invoke-direct        v1, Ljava/lang/Object;-><init>()V
+  iput-object          v2, v1, Lde/motain/iliga/AmazonIAPHelper;->activity Landroid/app/Activity;
+  iput-object          v3, v1, Lde/motain/iliga/AmazonIAPHelper;->webView Landroid/webkit/WebView;
+  const-string         v2, "AmazonIAPHelper"
+  invoke-virtual       v3, v1, v2, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object; Ljava/lang/String;)V
+  return-void          

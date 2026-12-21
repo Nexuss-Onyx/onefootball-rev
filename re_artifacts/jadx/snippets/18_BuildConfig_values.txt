@@ -1,0 +1,22 @@
+// BuildConfig static field values (DEX encoded static_values via EncodedField.get_init_value)
+// Class: Lde/motain/iliga/BuildConfig;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: DEBUG field omitted (false encodes as no init value in androguard dump).
+
+
+Lde/motain/iliga/BuildConfig;
+  APPLICATION_ID : Ljava/lang/String; = 'de.motain.iliga'
+  BUILD_TYPE : Ljava/lang/String; = 'releaseUnsigned'
+  DEBUG : Z = False
+  FLAVOR : Ljava/lang/String; = 'androidtv'
+  URL : Ljava/lang/String; = 'https://tvapp.onefootball.com/android-tv/latest/index.html'
+  USE_AMAZONIAP : Z = False
+  USE_EXOPLAYER : Z = True
+  VERSION_CODE : I = 2010603900
+  VERSION_NAME : Ljava/lang/String; = '1.6.3'
+
+Lcom/foxxum/webviewlib/BuildConfig;
+  BUILD_TYPE : Ljava/lang/String; = 'release'
+  DEBUG : Z = False
+  LIBRARY_PACKAGE_NAME : Ljava/lang/String; = 'com.foxxum.webviewlib'

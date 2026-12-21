@@ -1,0 +1,41 @@
+// PlayerExo.loadVideoUrl (Uri.parse into videoUri) + loadLicenseUrl (drmType 'widevine'->C.WIDEVINE_UUID, 'playready'->C.PLAYREADY_UUID, else uuid left unset; licenseUri)
+// Class: Lde/motain/iliga/exolib/PlayerExo;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: Pauses if playing. Unknown drmType leaves uuid null - loadMediaItem then checkNotNull(uuid) would fail (defensive note).
+
+=== Lde/motain/iliga/exolib/PlayerExo; -> loadLicenseUrl(Ljava/lang/String; Ljava/lang/String;)V access=public final
+  const-string         v0, "drmType"
+  invoke-static        v2, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "url"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-boolean         v0, v1, Lde/motain/iliga/exolib/PlayerExo;->mIsPlaying Z
+  if-eqz               v0, +005h
+  invoke-virtual       v1, Lde/motain/iliga/exolib/PlayerExo;->pause()V
+  iput-object          v2, v1, Lde/motain/iliga/exolib/PlayerExo;->drmType Ljava/lang/String;
+  const-string         v0, "widevine"
+  invoke-static        v2, v0, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object; Ljava/lang/Object;)Z
+  move-result          v2
+  if-eqz               v2, +007h
+  sget-object          v2, Landroidx/media3/common/C;->WIDEVINE_UUID Ljava/util/UUID;
+  iput-object          v2, v1, Lde/motain/iliga/exolib/PlayerExo;->uuid Ljava/util/UUID;
+  goto                 +fh
+  iget-object          v2, v1, Lde/motain/iliga/exolib/PlayerExo;->drmType Ljava/lang/String;
+  const-string         v0, "playready"
+  invoke-static        v2, v0, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object; Ljava/lang/Object;)Z
+  move-result          v2
+  if-eqz               v2, +006h
+  sget-object          v2, Landroidx/media3/common/C;->PLAYREADY_UUID Ljava/util/UUID;
+  iput-object          v2, v1, Lde/motain/iliga/exolib/PlayerExo;->uuid Ljava/util/UUID;
+  invoke-static        v3, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+  move-result-object   v2
+  iput-object          v2, v1, Lde/motain/iliga/exolib/PlayerExo;->licenseUri Landroid/net/Uri;
+  return-void          
+
+=== Lde/motain/iliga/exolib/PlayerExo; -> loadVideoUrl(Ljava/lang/String;)V access=public final
+  const-string         v0, "url"
+  invoke-static        v2, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  invoke-static        v2, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+  move-result-object   v2
+  iput-object          v2, v1, Lde/motain/iliga/exolib/PlayerExo;->videoUri Landroid/net/Uri;
+  return-void          

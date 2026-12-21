@@ -1,0 +1,28 @@
+// Native -> JS CustomEvent names dispatched by PlayerExoWebAppInterface (via executeEvent/loadUrl javascript:)
+// Class: Lde/motain/iliga/exolib/PlayerExoWebAppInterface;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: JS listeners verified in re_artifacts/webapp/js_inventory.txt (chunk 14).
+
+
+getCurrentManifest$lambda$9(Lde/motain/iliga/exolib/PlayerExoWebAppInterface;)V: ['v0, "this$0"', 'v4, "null cannot be cast to non-null type androidx.media3.exoplayer.hls.HlsManifest"', 'v5, "tags"', 'v7, "subtitles"', 'v9, "url"', 'v12, "language"', 'v9, "label"', 'v1, "manifestavailable"']
+availableCaptions()Ljava/lang/String;: ['v2, "subtitles"', 'v3, "label"', 'v4, "language"', 'v5, "url"', 'v6, "id"', 'v13, "getTrackFormat(...)"', 'v2, "captions"', 'v2, "captionsavailable"', 'v1, "toString(...)"']
+eventAndroidOnPause()V: ['v2, "android_onpause"']
+eventAndroidOnResume()V: ['v2, "android_onresume"']
+eventOnEnded()V: ['v2, "player_ended"']
+eventOnError()V: ['v2, "player_error"']
+eventOnFragmentLoaded()V: ['v2, "fragment_loaded"']
+eventOnIdle()V: ['v2, "player_idle"']
+eventOnMute()V: ['v2, "player_mute"']
+eventOnPause()V: ['v2, "player_pause"']
+eventOnPlay()V: ['v2, "player_play"']
+eventOnPlaying()V: ['v2, "player_playing"']
+eventOnReady()V: ['v2, "player_ready"']
+eventOnSeeking()V: ['v2, "player_seeking"']
+eventOnStop()V: ['v2, "player_pause"']
+eventOnTimeUpdate()V: ['v2, "timeupdate"']
+eventOnUnMute()V: ['v2, "player_unmuted"']
+eventOnWaiting()V: ['v2, "player_waiting"']
+onGoogleIMAAdErrorEvent(Lcom/google/ads/interactivemedia/v3/api/AdErrorEvent;)V: ['v0, "adErrorEvent"', 'v3, "errorCodeNumber"', 'v3, "errorCodeName"', 'v3, "errorCode"', 'v3, "title"', 'v2, "error"', 'v1, "toLowerCase(...)"', 'v2, "ima_ad_event_error_"', 'v5, "ima_ad_event_error"']
+onGoogleIMAAdEvent(Lcom/google/ads/interactivemedia/v3/api/AdEvent;)V: ['v0, "adEvent"', 'v4, "adId"', 'v4, "advertiserName"', 'v4, "title"', 'v5, "duration"', 'v5, "podIndex"', 'v5, "adPosition"', 'v5, "isBumper"', 'v6, "maxDuration"', 'v6, "timeOffset"', 'v5, "totalAds"', 'v4, "adPodInfo"', 'v3, "ad"', 'v1, "adData"', 'v1, "toLowerCase(...)"', 'v2, "ima_ad_event_"']
+sendCuesToWebView(Ljava/util/List;)V: ['v0, "cues"', 'v5, "cueText"', 'v1, "cuestoshow"']

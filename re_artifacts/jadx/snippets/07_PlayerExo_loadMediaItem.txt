@@ -1,0 +1,199 @@
+// PlayerExo.loadMediaItem - builds MediaItem: adsConfiguration(adTagUri) + raw-resource preroll item when licenseUri set, else videoUri; DrmConfiguration(uuid,licenseUri,multiSession=false,playClearContentWithoutKey=true,licenseRequestHeaders from drmHeaders[drmType]); subtitles from subtitlesConfig then cleared; setDrmSecurityLevel3() called in lambda before setMediaItem
+// Class: Lde/motain/iliga/exolib/PlayerExo;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: Log strings 'Loading media: '.
+
+=== Lde/motain/iliga/exolib/PlayerExo; -> loadMediaItem$lambda$4(Lde/motain/iliga/exolib/PlayerExo; Lkotlin/jvm/internal/Ref$ObjectRef; Lkotlin/jvm/internal/Ref$ObjectRef;)V access=private static final
+  const-string         v0, "this$0"
+  invoke-static        v2, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "$prerollMediaItemBuilder"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "$newMediaItem"
+  invoke-static        v4, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v0, v2, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-interface     v0, Landroidx/media3/exoplayer/ExoPlayer;->stop()V
+  iget-object          v0, v3, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  if-nez               v0, +00fh
+  iget-object          v3, v2, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  invoke-static        v3, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  iget-object          v4, v4, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  check-cast           v4, Landroidx/media3/common/MediaItem;
+  invoke-interface     v3, v4, Landroidx/media3/exoplayer/ExoPlayer;->setMediaItem(Landroidx/media3/common/MediaItem;)V
+  goto                 +30h
+  const/4              v0, 2
+  new-array            v0, v0, [Landroidx/media3/common/MediaItem;
+  iget-object          v3, v3, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  check-cast           v3, Landroidx/media3/common/MediaItem$Builder;
+  invoke-virtual       v3, Landroidx/media3/common/MediaItem$Builder;->build()Landroidx/media3/common/MediaItem;
+  move-result-object   v3
+  const/4              v1, 0
+  aput-object          v3, v0, v1
+  iget-object          v3, v4, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  const/4              v4, 1
+  aput-object          v3, v0, v4
+  invoke-static        v0, Lkotlin/collections/CollectionsKt;->listOf([Ljava/lang/Object;)Ljava/util/List;
+  move-result-object   v3
+  iget-object          v0, v2, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-interface     v0, v3, Landroidx/media3/exoplayer/ExoPlayer;->setMediaItems(Ljava/util/List;)V
+  iget-object          v3, v2, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  invoke-static        v3, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-interface     v3, v1, Landroidx/media3/exoplayer/ExoPlayer;->setRepeatMode(I)V
+  iget-object          v3, v2, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  invoke-static        v3, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-interface     v3, v4, Landroidx/media3/exoplayer/ExoPlayer;->setPlayWhenReady(Z)V
+  invoke-direct        v2, Lde/motain/iliga/exolib/PlayerExo;->setDrmSecurityLevel3()V
+  iget-object          v2, v2, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  invoke-static        v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-interface     v2, Landroidx/media3/exoplayer/ExoPlayer;->prepare()V
+  return-void          
+
+=== Lde/motain/iliga/exolib/PlayerExo; -> loadMediaItem(Landroidx/media3/common/MediaItem;)V access=public final
+  new-instance         v0, Lkotlin/jvm/internal/Ref$ObjectRef;
+  invoke-direct        v0, Lkotlin/jvm/internal/Ref$ObjectRef;-><init>()V
+  iput-object          v7, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  iget-object          v7, v6, Lde/motain/iliga/exolib/PlayerExo;->videoUri Landroid/net/Uri;
+  iput-object          v7, v6, Lde/motain/iliga/exolib/PlayerExo;->loadedUri Landroid/net/Uri;
+  iget-object          v1, v6, Lde/motain/iliga/exolib/PlayerExo;->player Landroidx/media3/exoplayer/ExoPlayer;
+  const-string         v2, "Exo"
+  if-nez               v1, +009h
+  const-string         v7, "ExoPlayer is not initialized"
+  invoke-static        v2, v7, Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I
+  goto/16              +128h
+  if-nez               v7, +009h
+  const-string         v7, "VideoURI cannot be null"
+  invoke-static        v2, v7, Landroid/util/Log;->e(Ljava/lang/String; Ljava/lang/String;)I
+  goto/16              +11fh
+  iget-object          v7, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  if-nez               v7, +11bh
+  new-instance         v7, Lkotlin/jvm/internal/Ref$ObjectRef;
+  invoke-direct        v7, Lkotlin/jvm/internal/Ref$ObjectRef;-><init>()V
+  new-instance         v1, Landroidx/media3/common/MediaItem$Builder;
+  invoke-direct        v1, Landroidx/media3/common/MediaItem$Builder;-><init>()V
+  iget-boolean         v3, v6, Lde/motain/iliga/exolib/PlayerExo;->useIMASDK Z
+  if-eqz               v3, +05bh
+  iget-object          v3, v6, Lde/motain/iliga/exolib/PlayerExo;->adTagUri Landroid/net/Uri;
+  if-eqz               v3, +057h
+  new-instance         v4, Ljava/lang/StringBuilder;
+  const-string         v5, "Loading ad: "
+  invoke-direct        v4, v5, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  invoke-virtual       v4, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  move-result-object   v3
+  invoke-virtual       v3, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+  move-result-object   v3
+  invoke-static        v2, v3, Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I
+  new-instance         v3, Landroidx/media3/common/MediaItem$AdsConfiguration$Builder;
+  iget-object          v4, v6, Lde/motain/iliga/exolib/PlayerExo;->adTagUri Landroid/net/Uri;
+  invoke-static        v4, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-direct        v3, v4, Landroidx/media3/common/MediaItem$AdsConfiguration$Builder;-><init>(Landroid/net/Uri;)V
+  invoke-virtual       v3, Landroidx/media3/common/MediaItem$AdsConfiguration$Builder;->build()Landroidx/media3/common/MediaItem$AdsConfiguration;
+  move-result-object   v3
+  const-string         v4, "build(...)"
+  invoke-static        v3, v4, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v4, v6, Lde/motain/iliga/exolib/PlayerExo;->licenseUri Landroid/net/Uri;
+  if-eqz               v4, +02bh
+  new-instance         v4, Landroidx/media3/common/MediaItem$Builder;
+  invoke-direct        v4, Landroidx/media3/common/MediaItem$Builder;-><init>()V
+  iput-object          v4, v7, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  iget-object          v4, v7, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  check-cast           v4, Landroidx/media3/common/MediaItem$Builder;
+  invoke-virtual       v4, v3, Landroidx/media3/common/MediaItem$Builder;->setAdsConfiguration(Landroidx/media3/common/MediaItem$AdsConfiguration;)Landroidx/media3/common/MediaItem$Builder;
+  const                v3, 2131820546
+  invoke-static        v3, Landroidx/media3/datasource/RawResourceDataSource;->buildRawResourceUri(I)Landroid/net/Uri;
+  move-result-object   v3
+  const-string         v4, "buildRawResourceUri(...)"
+  invoke-static        v3, v4, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  invoke-virtual       v3, Landroid/net/Uri;->toString()Ljava/lang/String;
+  move-result-object   v4
+  invoke-static        v2, v4, Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I
+  iget-object          v4, v7, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  check-cast           v4, Landroidx/media3/common/MediaItem$Builder;
+  invoke-virtual       v4, v3, Landroidx/media3/common/MediaItem$Builder;->setUri(Landroid/net/Uri;)Landroidx/media3/common/MediaItem$Builder;
+  goto                 +4h
+  invoke-virtual       v1, v3, Landroidx/media3/common/MediaItem$Builder;->setAdsConfiguration(Landroidx/media3/common/MediaItem$AdsConfiguration;)Landroidx/media3/common/MediaItem$Builder;
+  iget-object          v3, v6, Lde/motain/iliga/exolib/PlayerExo;->videoUri Landroid/net/Uri;
+  new-instance         v4, Ljava/lang/StringBuilder;
+  const-string         v5, "Loading media: "
+  invoke-direct        v4, v5, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  invoke-virtual       v4, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  move-result-object   v3
+  invoke-virtual       v3, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+  move-result-object   v3
+  invoke-static        v2, v3, Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I
+  iget-object          v2, v6, Lde/motain/iliga/exolib/PlayerExo;->videoUri Landroid/net/Uri;
+  invoke-virtual       v1, v2, Landroidx/media3/common/MediaItem$Builder;->setUri(Landroid/net/Uri;)Landroidx/media3/common/MediaItem$Builder;
+  iget-object          v2, v6, Lde/motain/iliga/exolib/PlayerExo;->licenseUri Landroid/net/Uri;
+  if-eqz               v2, +069h
+  new-instance         v2, Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;
+  iget-object          v3, v6, Lde/motain/iliga/exolib/PlayerExo;->uuid Ljava/util/UUID;
+  invoke-static        v3, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-direct        v2, v3, Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;-><init>(Ljava/util/UUID;)V
+  iget-object          v3, v6, Lde/motain/iliga/exolib/PlayerExo;->licenseUri Landroid/net/Uri;
+  invoke-virtual       v2, v3, Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;->setLicenseUri(Landroid/net/Uri;)Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;
+  move-result-object   v2
+  const/4              v3, 0
+  invoke-virtual       v2, v3, Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;->setMultiSession(Z)Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;
+  move-result-object   v2
+  const/4              v3, 1
+  invoke-virtual       v2, v3, Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;->setPlayClearContentWithoutKey(Z)Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;
+  move-result-object   v2
+  const-string         v3, "setPlayClearContentWithoutKey(...)"
+  invoke-static        v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v3, v6, Lde/motain/iliga/exolib/PlayerExo;->drmType Ljava/lang/String;
+  const-string         v4, ""
+  invoke-static        v3, v4, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object; Ljava/lang/Object;)Z
+  move-result          v3
+  if-nez               v3, +019h
+  iget-object          v3, v6, Lde/motain/iliga/exolib/PlayerExo;->drmHeaders Ljava/util/LinkedHashMap;
+  iget-object          v4, v6, Lde/motain/iliga/exolib/PlayerExo;->drmType Ljava/lang/String;
+  invoke-virtual       v3, v4, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  move-result-object   v3
+  check-cast           v3, Ljava/util/Map;
+  if-nez               v3, +009h
+  new-instance         v3, Ljava/util/LinkedHashMap;
+  invoke-direct        v3, Ljava/util/LinkedHashMap;-><init>()V
+  check-cast           v3, Ljava/util/Map;
+  invoke-virtual       v2, v3, Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;->setLicenseRequestHeaders(Ljava/util/Map;)Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;
+  goto                 +21h
+  iget-object          v3, v6, Lde/motain/iliga/exolib/PlayerExo;->drmHeaders Ljava/util/LinkedHashMap;
+  invoke-virtual       v3, Ljava/util/LinkedHashMap;->keySet()Ljava/util/Set;
+  move-result-object   v4
+  invoke-interface     v4, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+  move-result-object   v4
+  invoke-interface     v4, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  move-result-object   v4
+  invoke-virtual       v3, v4, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+  move-result-object   v3
+  check-cast           v3, Ljava/util/Map;
+  if-nez               v3, +009h
+  new-instance         v3, Ljava/util/LinkedHashMap;
+  invoke-direct        v3, Ljava/util/LinkedHashMap;-><init>()V
+  check-cast           v3, Ljava/util/Map;
+  invoke-virtual       v2, v3, Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;->setLicenseRequestHeaders(Ljava/util/Map;)Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;
+  invoke-virtual       v2, Landroidx/media3/common/MediaItem$DrmConfiguration$Builder;->build()Landroidx/media3/common/MediaItem$DrmConfiguration;
+  move-result-object   v2
+  invoke-virtual       v1, v2, Landroidx/media3/common/MediaItem$Builder;->setDrmConfiguration(Landroidx/media3/common/MediaItem$DrmConfiguration;)Landroidx/media3/common/MediaItem$Builder;
+  iget-object          v2, v6, Lde/motain/iliga/exolib/PlayerExo;->subtitlesConfig Ljava/util/List;
+  check-cast           v2, Ljava/util/Collection;
+  invoke-interface     v2, Ljava/util/Collection;->isEmpty()Z
+  move-result          v2
+  if-nez               v2, +010h
+  iget-object          v2, v6, Lde/motain/iliga/exolib/PlayerExo;->subtitlesConfig Ljava/util/List;
+  invoke-virtual       v1, v2, Landroidx/media3/common/MediaItem$Builder;->setSubtitles(Ljava/util/List;)Landroidx/media3/common/MediaItem$Builder;
+  new-instance         v2, Ljava/util/ArrayList;
+  invoke-direct        v2, Ljava/util/ArrayList;-><init>()V
+  check-cast           v2, Ljava/util/List;
+  iput-object          v2, v6, Lde/motain/iliga/exolib/PlayerExo;->subtitlesConfig Ljava/util/List;
+  invoke-virtual       v1, Landroidx/media3/common/MediaItem$Builder;->build()Landroidx/media3/common/MediaItem;
+  move-result-object   v1
+  iput-object          v1, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  iget-object          v1, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element Ljava/lang/Object;
+  check-cast           v1, Landroidx/media3/common/MediaItem;
+  iput-object          v1, v6, Lde/motain/iliga/exolib/PlayerExo;->mediaItem Landroidx/media3/common/MediaItem;
+  iget-object          v1, v6, Lde/motain/iliga/exolib/PlayerExo;->mCon Landroid/app/Activity;
+  new-instance         v2, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda3;
+  invoke-direct        v2, v6, v7, v0, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda3;-><init>(Lde/motain/iliga/exolib/PlayerExo; Lkotlin/jvm/internal/Ref$ObjectRef; Lkotlin/jvm/internal/Ref$ObjectRef;)V
+  invoke-virtual       v1, v2, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+  return-void          

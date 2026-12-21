@@ -1,0 +1,108 @@
+// MainActivity.onCreate - WebView created via Foxxum WebViewBuilder(FULL_HD, debug=false), cache mode 2, loadUrl(tvapp URL), ExoPlayerWebAppInterface(true) created, NPAW init, AndroidIAP (non-FireTV) / AmazonIAP onCreate
+// Class: Lde/motain/iliga/MainActivity;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: Hardcoded URL string also in BuildConfig.URL.
+
+=== Lde/motain/iliga/MainActivity; -> onCreate(Landroid/os/Bundle;)V access=protected
+  invoke-super         v5, v6, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V
+  const                v6, 2131623964
+  invoke-virtual       v5, v6, Lde/motain/iliga/MainActivity;->setContentView(I)V
+  invoke-virtual       v5, Lde/motain/iliga/MainActivity;->getLayoutInflater()Landroid/view/LayoutInflater;
+  move-result-object   v6
+  invoke-static        v6, Lde/motain/iliga/databinding/ActivityMainBinding;->inflate(Landroid/view/LayoutInflater;)Lde/motain/iliga/databinding/ActivityMainBinding;
+  move-result-object   v6
+  iput-object          v6, v5, Lde/motain/iliga/MainActivity;->binding Lde/motain/iliga/databinding/ActivityMainBinding;
+  const-string         v0, "binding"
+  const/4              v1, 0
+  if-nez               v6, +006h
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+  move-object          v6, v1
+  invoke-virtual       v6, Lde/motain/iliga/databinding/ActivityMainBinding;->getRoot()Landroid/widget/RelativeLayout;
+  move-result-object   v6
+  check-cast           v6, Landroid/view/View;
+  invoke-virtual       v5, v6, Lde/motain/iliga/MainActivity;->setContentView(Landroid/view/View;)V
+  invoke-direct        v5, Lde/motain/iliga/MainActivity;->hideSystemUI()V
+  new-instance         v6, Lcom/foxxum/webviewlib/WebViewBuilder;
+  iget-object          v2, v5, Lde/motain/iliga/MainActivity;->mContext Lde/motain/iliga/MainActivity;
+  check-cast           v2, Landroid/content/Context;
+  invoke-direct        v6, v2, Lcom/foxxum/webviewlib/WebViewBuilder;-><init>(Landroid/content/Context;)V
+  iget-object          v2, v5, Lde/motain/iliga/MainActivity;->binding Lde/motain/iliga/databinding/ActivityMainBinding;
+  if-nez               v2, +006h
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+  move-object          v2, v1
+  iget-object          v0, v2, Lde/motain/iliga/databinding/ActivityMainBinding;->mainLayout Landroid/widget/RelativeLayout;
+  const-string         v2, "mainLayout"
+  invoke-static        v0, v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  check-cast           v0, Landroid/view/ViewGroup;
+  invoke-virtual       v6, v0, Lcom/foxxum/webviewlib/WebViewBuilder;->setParentLayout(Landroid/view/ViewGroup;)Lcom/foxxum/webviewlib/WebViewBuilder;
+  move-result-object   v6
+  const/4              v0, 0
+  invoke-virtual       v6, v0, Lcom/foxxum/webviewlib/WebViewBuilder;->setDebugMode(Z)Lcom/foxxum/webviewlib/WebViewBuilder;
+  move-result-object   v6
+  sget-object          v0, Lcom/foxxum/webviewlib/FoxxumWebView$Resolution;->FULL_HD Lcom/foxxum/webviewlib/FoxxumWebView$Resolution;
+  invoke-virtual       v6, v0, Lcom/foxxum/webviewlib/WebViewBuilder;->setOriginalResolution(Lcom/foxxum/webviewlib/FoxxumWebView$Resolution;)Lcom/foxxum/webviewlib/WebViewBuilder;
+  move-result-object   v6
+  invoke-virtual       v6, Lcom/foxxum/webviewlib/WebViewBuilder;->build()Landroid/webkit/WebView;
+  move-result-object   v6
+  iput-object          v6, v5, Lde/motain/iliga/MainActivity;->mWebView Landroid/webkit/WebView;
+  const-string         v0, "mWebView"
+  if-nez               v6, +006h
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+  move-object          v6, v1
+  invoke-virtual       v6, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
+  move-result-object   v6
+  const/4              v2, 2
+  invoke-virtual       v6, v2, Landroid/webkit/WebSettings;->setCacheMode(I)V
+  iget-object          v6, v5, Lde/motain/iliga/MainActivity;->mWebView Landroid/webkit/WebView;
+  if-nez               v6, +006h
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+  move-object          v6, v1
+  invoke-virtual       v6, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
+  move-result-object   v6
+  invoke-virtual       v6, v2, Landroid/webkit/WebSettings;->setCacheMode(I)V
+  iget-object          v6, v5, Lde/motain/iliga/MainActivity;->mWebView Landroid/webkit/WebView;
+  if-nez               v6, +006h
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+  move-object          v6, v1
+  const-string         v2, "https://tvapp.onefootball.com/android-tv/latest/index.html"
+  invoke-virtual       v6, v2, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
+  new-instance         v6, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;
+  iget-object          v2, v5, Lde/motain/iliga/MainActivity;->mContext Lde/motain/iliga/MainActivity;
+  check-cast           v2, Landroid/content/Context;
+  iget-object          v3, v5, Lde/motain/iliga/MainActivity;->mWebView Landroid/webkit/WebView;
+  if-nez               v3, +006h
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+  move-object          v3, v1
+  const/4              v4, 1
+  invoke-direct        v6, v2, v3, v4, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;-><init>(Landroid/content/Context; Landroid/webkit/WebView; Z)V
+  iput-object          v6, v5, Lde/motain/iliga/MainActivity;->exoInterface Lde/motain/iliga/exolib/PlayerExoWebAppInterface;
+  invoke-direct        v5, Lde/motain/iliga/MainActivity;->initNPAWPlugin()V
+  iget-object          v6, v5, Lde/motain/iliga/MainActivity;->mContext Lde/motain/iliga/MainActivity;
+  invoke-virtual       v6, Lde/motain/iliga/MainActivity;->getPackageManager()Landroid/content/pm/PackageManager;
+  move-result-object   v6
+  const-string         v2, "amazon.hardware.fire_tv"
+  invoke-virtual       v6, v2, Landroid/content/pm/PackageManager;->hasSystemFeature(Ljava/lang/String;)Z
+  iget-object          v6, v5, Lde/motain/iliga/MainActivity;->mContext Lde/motain/iliga/MainActivity;
+  invoke-virtual       v6, Lde/motain/iliga/MainActivity;->getPackageManager()Landroid/content/pm/PackageManager;
+  move-result-object   v6
+  invoke-virtual       v6, v2, Landroid/content/pm/PackageManager;->hasSystemFeature(Ljava/lang/String;)Z
+  move-result          v6
+  if-nez               v6, +016h
+  new-instance         v6, Lcom/foxxum/androidiap/AndroidIAP;
+  iget-object          v2, v5, Lde/motain/iliga/MainActivity;->mContext Lde/motain/iliga/MainActivity;
+  check-cast           v2, Landroid/app/Activity;
+  iget-object          v3, v5, Lde/motain/iliga/MainActivity;->mWebView Landroid/webkit/WebView;
+  if-nez               v3, +006h
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+  goto                 +2h
+  move-object          v1, v3
+  invoke-direct        v6, v2, v1, Lcom/foxxum/androidiap/AndroidIAP;-><init>(Landroid/app/Activity; Landroid/webkit/WebView;)V
+  iput-object          v6, v5, Lde/motain/iliga/MainActivity;->androidiap Lcom/foxxum/androidiap/AndroidIAP;
+  iget-object          v6, v5, Lde/motain/iliga/MainActivity;->amazoniap Lcom/foxxum/amazoniap/AmazonIAP;
+  if-eqz               v6, +005h
+  invoke-virtual       v6, Lcom/foxxum/amazoniap/AmazonIAP;->onCreate()V
+  iget-object          v6, v5, Lde/motain/iliga/MainActivity;->androidiap Lcom/foxxum/androidiap/AndroidIAP;
+  if-eqz               v6, +005h
+  invoke-virtual       v6, Lcom/foxxum/androidiap/AndroidIAP;->startConnection()V
+  return-void          

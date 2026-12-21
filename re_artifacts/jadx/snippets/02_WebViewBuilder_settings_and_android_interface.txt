@@ -1,0 +1,79 @@
+// WebViewBuilder.buildWebSettings + buildWebView - JS/DOM/database enabled, file access allowed, media autoplay w/o gesture, plain WebViewClient, FoxxumWebViewInterface registered as 'Android', 3rd-party cookies on
+// Class: Lcom/foxxum/webviewlib/WebViewBuilder;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: build() also gates setWebContentsDebuggingEnabled behind debug flag (MainActivity passes false).
+
+=== Lcom/foxxum/webviewlib/WebViewBuilder; -> buildWebSettings()V access=private final
+  iget-object          v0, v3, Lcom/foxxum/webviewlib/WebViewBuilder;->webSettings Landroid/webkit/WebSettings;
+  const/4              v1, 1
+  invoke-virtual       v0, v1, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V
+  iget-object          v0, v3, Lcom/foxxum/webviewlib/WebViewBuilder;->webSettings Landroid/webkit/WebSettings;
+  invoke-virtual       v0, v1, Landroid/webkit/WebSettings;->setDomStorageEnabled(Z)V
+  iget-object          v0, v3, Lcom/foxxum/webviewlib/WebViewBuilder;->webSettings Landroid/webkit/WebSettings;
+  invoke-virtual       v0, v1, Landroid/webkit/WebSettings;->setDatabaseEnabled(Z)V
+  iget-object          v0, v3, Lcom/foxxum/webviewlib/WebViewBuilder;->webSettings Landroid/webkit/WebSettings;
+  invoke-virtual       v0, v1, Landroid/webkit/WebSettings;->setLoadsImagesAutomatically(Z)V
+  iget-object          v0, v3, Lcom/foxxum/webviewlib/WebViewBuilder;->webSettings Landroid/webkit/WebSettings;
+  invoke-virtual       v0, v1, Landroid/webkit/WebSettings;->setLoadWithOverviewMode(Z)V
+  iget-object          v0, v3, Lcom/foxxum/webviewlib/WebViewBuilder;->webSettings Landroid/webkit/WebSettings;
+  invoke-virtual       v0, v1, Landroid/webkit/WebSettings;->setUseWideViewPort(Z)V
+  iget-object          v0, v3, Lcom/foxxum/webviewlib/WebViewBuilder;->webSettings Landroid/webkit/WebSettings;
+  invoke-virtual       v0, v1, Landroid/webkit/WebSettings;->setAllowFileAccess(Z)V
+  iget-object          v0, v3, Lcom/foxxum/webviewlib/WebViewBuilder;->webSettings Landroid/webkit/WebSettings;
+  const/4              v2, 0
+  invoke-virtual       v0, v2, Landroid/webkit/WebSettings;->setMediaPlaybackRequiresUserGesture(Z)V
+  iget-object          v0, v3, Lcom/foxxum/webviewlib/WebViewBuilder;->webSettings Landroid/webkit/WebSettings;
+  invoke-virtual       v0, v1, Landroid/webkit/WebSettings;->setJavaScriptCanOpenWindowsAutomatically(Z)V
+  iget-object          v0, v3, Lcom/foxxum/webviewlib/WebViewBuilder;->webSettings Landroid/webkit/WebSettings;
+  invoke-virtual       v0, v2, Landroid/webkit/WebSettings;->setNeedInitialFocus(Z)V
+  return-void          
+
+=== Lcom/foxxum/webviewlib/WebViewBuilder; -> buildWebView()V access=private final
+  iget-object          v0, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mWebView Landroid/webkit/WebView;
+  iget                 v1, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->background I
+  invoke-virtual       v0, v1, Landroid/webkit/WebView;->setBackgroundColor(I)V
+  iget-object          v0, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mWebView Landroid/webkit/WebView;
+  new-instance         v1, Landroid/webkit/WebViewClient;
+  invoke-direct        v1, Landroid/webkit/WebViewClient;-><init>()V
+  invoke-virtual       v0, v1, Landroid/webkit/WebView;->setWebViewClient(Landroid/webkit/WebViewClient;)V
+  iget-object          v0, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mWebView Landroid/webkit/WebView;
+  new-instance         v1, Lcom/foxxum/webviewlib/WebViewBuilder$buildWebView$1;
+  invoke-direct        v1, Lcom/foxxum/webviewlib/WebViewBuilder$buildWebView$1;-><init>()V
+  check-cast           v1, Landroid/webkit/WebChromeClient;
+  invoke-virtual       v0, v1, Landroid/webkit/WebView;->setWebChromeClient(Landroid/webkit/WebChromeClient;)V
+  iget-object          v0, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mContext Landroid/content/Context;
+  instance-of          v0, v0, Landroid/app/Activity;
+  if-eqz               v0, +014h
+  iget-object          v0, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mWebView Landroid/webkit/WebView;
+  new-instance         v1, Lcom/foxxum/webviewlib/FoxxumWebViewInterface;
+  iget-object          v2, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mContext Landroid/content/Context;
+  check-cast           v2, Landroid/app/Activity;
+  iget-object          v3, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mWebView Landroid/webkit/WebView;
+  invoke-direct        v1, v2, v3, Lcom/foxxum/webviewlib/FoxxumWebViewInterface;-><init>(Landroid/app/Activity; Landroid/webkit/WebView;)V
+  const-string         v2, "Android"
+  invoke-virtual       v0, v1, v2, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v0, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mWebView Landroid/webkit/WebView;
+  invoke-virtual       v0, Landroid/webkit/WebView;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+  move-result-object   v0
+  new-instance         v1, Lcom/foxxum/webviewlib/WebViewBuilder$buildWebView$2;
+  invoke-direct        v1, v4, Lcom/foxxum/webviewlib/WebViewBuilder$buildWebView$2;-><init>(Lcom/foxxum/webviewlib/WebViewBuilder;)V
+  check-cast           v1, Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
+  invoke-virtual       v0, v1, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+  iget-object          v0, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mWebView Landroid/webkit/WebView;
+  const/4              v1, 0
+  invoke-virtual       v0, v1, v1, v1, v1, Landroid/webkit/WebView;->setPadding(I I I I)V
+  iget-object          v0, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mWebView Landroid/webkit/WebView;
+  invoke-virtual       v4, Lcom/foxxum/webviewlib/WebViewBuilder;->getInitialScale()I
+  move-result          v1
+  invoke-virtual       v0, v1, Landroid/webkit/WebView;->setInitialScale(I)V
+  iget-object          v0, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mWebView Landroid/webkit/WebView;
+  const/4              v1, 2
+  const/4              v2, 0
+  invoke-virtual       v0, v1, v2, Landroid/webkit/WebView;->setLayerType(I Landroid/graphics/Paint;)V
+  invoke-static        Landroid/webkit/CookieManager;->getInstance()Landroid/webkit/CookieManager;
+  move-result-object   v0
+  iget-object          v1, v4, Lcom/foxxum/webviewlib/WebViewBuilder;->mWebView Landroid/webkit/WebView;
+  const/4              v2, 1
+  invoke-virtual       v0, v1, v2, Landroid/webkit/CookieManager;->setAcceptThirdPartyCookies(Landroid/webkit/WebView; Z)V
+  return-void          

@@ -1,0 +1,38 @@
+// PlayerExoWebAppInterface.<init> - registers itself as window.ExoPlayer
+// Class: Lde/motain/iliga/exolib/PlayerExoWebAppInterface;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: Only the (Context,WebView,boolean) ctor registers; boolean useIMASDK=true from MainActivity.
+
+=== Lde/motain/iliga/exolib/PlayerExoWebAppInterface; -> <init>(Landroid/content/Context; Landroid/webkit/WebView; Z)V access=public constructor
+  const-string         v0, "mContext"
+  invoke-static        v2, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "webView"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  invoke-direct        v1, Ljava/lang/Object;-><init>()V
+  iput-object          v2, v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->mContext Landroid/content/Context;
+  iput-object          v3, v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->webView Landroid/webkit/WebView;
+  iput-boolean         v4, v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->useIMASDK Z
+  const-string         v4, "null cannot be cast to non-null type android.app.Activity"
+  invoke-static        v2, v4, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object; Ljava/lang/String;)V
+  check-cast           v2, Landroid/app/Activity;
+  iput-object          v2, v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->mCon Landroid/app/Activity;
+  const/4              v2, -1
+  iput                 v2, v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->durationMs I
+  const-string         v2, ""
+  iput-object          v2, v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->currentAudioTrack Ljava/lang/String;
+  iput-object          v2, v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->currentTextTrack Ljava/lang/String;
+  const/4              v2, 1
+  iput-boolean         v2, v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->shouldSaveMI Z
+  const/4              v2, 0
+  invoke-virtual       v3, v2, Landroid/webkit/WebView;->setBackgroundColor(I)V
+  const-string         v2, "ExoPlayer"
+  invoke-virtual       v3, v1, v2, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object; Ljava/lang/String;)V
+  return-void          
+
+=== Lde/motain/iliga/exolib/PlayerExoWebAppInterface; -> <init>(Landroid/content/Context; Landroid/webkit/WebView; Z I Lkotlin/jvm/internal/DefaultConstructorMarker;)V access=public synthetic constructor
+  and-int/lit8         v4, v4, 4
+  if-eqz               v4, +003h
+  const/4              v3, 0
+  invoke-direct        v0, v1, v2, v3, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;-><init>(Landroid/content/Context; Landroid/webkit/WebView; Z)V
+  return-void          

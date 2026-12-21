@@ -1,0 +1,56 @@
+// PlayerExo.setClosedCaptions (MediaItem.Subtitle(Uri.parse(subUrl), captionMimetype, captionLang, roleFlags=0, selectionFlags=0, captionLabel) appended to subtitlesConfig) + loadTextTrackLanguage (setPreferredTextLanguage) + toggleSubtitleView (SubtitleView visibility 0/8)
+// Class: Lde/motain/iliga/exolib/PlayerExo;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: Webapp JS never calls setClosedCaptions in the fetched build (see js_inventory).
+
+=== Lde/motain/iliga/exolib/PlayerExo; -> loadTextTrackLanguage(Ljava/lang/String;)V access=public final
+  const-string         v0, "lang"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v0, v2, Lde/motain/iliga/exolib/PlayerExo;->trackSelector Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector;
+  if-eqz               v0, +010h
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-virtual       v0, Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector;->buildUponParameters()Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector$Parameters$Builder;
+  move-result-object   v1
+  invoke-virtual       v1, v3, Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector$Parameters$Builder;->setPreferredTextLanguage(Ljava/lang/String;)Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector$Parameters$Builder;
+  move-result-object   v3
+  invoke-virtual       v0, v3, Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector;->setParameters(Landroidx/media3/exoplayer/trackselection/DefaultTrackSelector$Parameters$Builder;)V
+  return-void          
+
+=== Lde/motain/iliga/exolib/PlayerExo; -> setClosedCaptions(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V access=public final
+  const-string         v0, "subUrl"
+  invoke-static        v10, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "captionLang"
+  invoke-static        v11, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "captionLabel"
+  invoke-static        v12, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "captionMimetype"
+  invoke-static        v13, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v0, v9, Lde/motain/iliga/exolib/PlayerExo;->subtitlesConfig Ljava/util/List;
+  new-instance         v8, Landroidx/media3/common/MediaItem$Subtitle;
+  invoke-static        v10, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+  move-result-object   v2
+  const/4              v5, 0
+  const/4              v6, 0
+  move-object          v1, v8
+  move-object          v3, v13
+  move-object          v4, v11
+  move-object          v7, v12
+  invoke-direct/range  v1 ... v7, Landroidx/media3/common/MediaItem$Subtitle;-><init>(Landroid/net/Uri; Ljava/lang/String; Ljava/lang/String; I I Ljava/lang/String;)V
+  invoke-interface     v0, v8, Ljava/util/List;->add(Ljava/lang/Object;)Z
+  return-void          
+
+=== Lde/motain/iliga/exolib/PlayerExo; -> toggleSubtitleView(Z)V access=public final
+  iget-object          v0, v2, Lde/motain/iliga/exolib/PlayerExo;->playerView Landroidx/media3/ui/PlayerView;
+  invoke-virtual       v0, Landroidx/media3/ui/PlayerView;->getSubtitleView()Landroidx/media3/ui/SubtitleView;
+  move-result-object   v0
+  if-eqz               v0, +012h
+  if-eqz               v3, +004h
+  const/4              v3, 0
+  goto                 +3h
+  const/16             v3, 8
+  iget-object          v0, v2, Lde/motain/iliga/exolib/PlayerExo;->mCon Landroid/app/Activity;
+  new-instance         v1, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda7;
+  invoke-direct        v1, v2, v3, Lde/motain/iliga/exolib/PlayerExo$$ExternalSyntheticLambda7;-><init>(Lde/motain/iliga/exolib/PlayerExo; I)V
+  invoke-virtual       v0, v1, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+  return-void          

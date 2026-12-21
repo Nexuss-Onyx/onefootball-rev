@@ -1,0 +1,22 @@
+// DeviceInterface (window.Android) getDeviceInfo -> Device.getDeviceInfo JSON: manufacturer/model/hardware/brand/product/device/displayId/id/fingerprint/time + version{releaseCode,sdkVersion,codename,incremental,baseOs,securityPatch} + engInfo{board,host,tags,type,user,bootloader} + adTracking{advertisingId,limitAdTracking}
+// Class: Lcom/foxxum/webviewlib/javascript/DeviceInterface;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: Full field list from Device/DeviceKt dumps in reports; JS build calls Android.close() only (Foxxum framework code), not getDeviceInfo.
+
+=== Lcom/foxxum/webviewlib/javascript/DeviceInterface; -> close()V access=public final
+  iget-object          v0, v1, Lcom/foxxum/webviewlib/javascript/DeviceInterface;->mContext Landroid/app/Activity;
+  invoke-virtual       v0, Landroid/app/Activity;->finishAndRemoveTask()V
+  return-void          
+
+=== Lcom/foxxum/webviewlib/javascript/DeviceInterface; -> getDeviceInfo()Ljava/lang/String; access=public final
+  sget-object          v0, Lcom/foxxum/webviewlib/helpers/Device;->INSTANCE Lcom/foxxum/webviewlib/helpers/Device;
+  const/4              v1, 0
+  const/4              v2, 1
+  invoke-static        v0, v1, v2, v1, Lcom/foxxum/webviewlib/helpers/Device;->getDeviceInfo$default(Lcom/foxxum/webviewlib/helpers/Device; Landroid/content/Context; I Ljava/lang/Object;)Lorg/json/JSONObject;
+  move-result-object   v0
+  invoke-virtual       v0, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+  move-result-object   v0
+  const-string         v1, "Device.getDeviceInfo().toString()"
+  invoke-static        v0, v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  return-object        v0

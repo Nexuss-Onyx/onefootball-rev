@@ -1,0 +1,241 @@
+// PlayerExoWebAppInterface.availableCaptions (HLS: from MediaItem subtitleConfigurations id/uri/language/label; DASH: from ExoPlayer current Tracks group type 3; emits 'captionsavailable') + getCurrentManifest$lambda$9 (HLS multivariant subtitles/tags/baseUri -> 'manifestavailable', fragmentInfo)
+// Class: Lde/motain/iliga/exolib/PlayerExoWebAppInterface;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: JS build neither calls availableCaptions() nor listens for captionsavailable/manifestavailable (js_inventory).
+
+=== Lde/motain/iliga/exolib/PlayerExoWebAppInterface; -> getCurrentManifest$lambda$9(Lde/motain/iliga/exolib/PlayerExoWebAppInterface;)V access=private static final
+  const-string         v0, "this$0"
+  invoke-static        v13, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v0, v13, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->exo Lde/motain/iliga/exolib/PlayerExo;
+  if-eqz               v0, +007h
+  invoke-virtual       v0, Lde/motain/iliga/exolib/PlayerExo;->currentManifest()Ljava/lang/Object;
+  move-result-object   v0
+  goto                 +2h
+  const/4              v0, 0
+  iput-object          v0, v13, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->fragmentManifest Ljava/lang/Object;
+  if-eqz               v0, +0ach
+  new-instance         v0, Lorg/json/JSONObject;
+  invoke-direct        v0, Lorg/json/JSONObject;-><init>()V
+  new-instance         v1, Lorg/json/JSONObject;
+  invoke-direct        v1, Lorg/json/JSONObject;-><init>()V
+  new-instance         v2, Lorg/json/JSONObject;
+  invoke-direct        v2, Lorg/json/JSONObject;-><init>()V
+  iget-object          v3, v13, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->fragmentManifest Ljava/lang/Object;
+  instance-of          v4, v3, Landroidx/media3/exoplayer/hls/HlsManifest;
+  if-eqz               v4, +090h
+  const-string         v4, "null cannot be cast to non-null type androidx.media3.exoplayer.hls.HlsManifest"
+  invoke-static        v3, v4, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object; Ljava/lang/String;)V
+  check-cast           v3, Landroidx/media3/exoplayer/hls/HlsManifest;
+  iget-object          v4, v3, Landroidx/media3/exoplayer/hls/HlsManifest;->mediaPlaylist Landroidx/media3/exoplayer/hls/playlist/HlsMediaPlaylist;
+  iget-object          v4, v4, Landroidx/media3/exoplayer/hls/playlist/HlsMediaPlaylist;->tags Ljava/util/List;
+  const-string         v5, "tags"
+  invoke-static        v4, v5, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  check-cast           v4, Ljava/lang/Iterable;
+  invoke-interface     v4, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+  move-result-object   v4
+  const/4              v6, 0
+  move                 v7, v6
+  invoke-interface     v4, Ljava/util/Iterator;->hasNext()Z
+  move-result          v8
+  if-eqz               v8, +018h
+  invoke-interface     v4, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  move-result-object   v8
+  add-int/lit8         v9, v7, 1
+  if-gez               v7, +005h
+  invoke-static        Lkotlin/collections/CollectionsKt;->throwIndexOverflow()V
+  check-cast           v8, Ljava/lang/String;
+  invoke-static        v7, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+  move-result-object   v7
+  invoke-virtual       v1, v7, v8, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  move                 v7, v9
+  goto                 -1bh
+  iget-object          v4, v3, Landroidx/media3/exoplayer/hls/HlsManifest;->multivariantPlaylist Landroidx/media3/exoplayer/hls/playlist/HlsMultivariantPlaylist;
+  iget-object          v4, v4, Landroidx/media3/exoplayer/hls/playlist/HlsMultivariantPlaylist;->subtitles Ljava/util/List;
+  const-string         v7, "subtitles"
+  invoke-static        v4, v7, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  check-cast           v4, Ljava/lang/Iterable;
+  invoke-interface     v4, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+  move-result-object   v4
+  invoke-interface     v4, Ljava/util/Iterator;->hasNext()Z
+  move-result          v8
+  const-string         v9, "url"
+  if-eqz               v8, +038h
+  invoke-interface     v4, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  move-result-object   v8
+  add-int/lit8         v10, v6, 1
+  if-gez               v6, +005h
+  invoke-static        Lkotlin/collections/CollectionsKt;->throwIndexOverflow()V
+  check-cast           v8, Landroidx/media3/exoplayer/hls/playlist/HlsMultivariantPlaylist$Rendition;
+  new-instance         v11, Lorg/json/JSONObject;
+  invoke-direct        v11, Lorg/json/JSONObject;-><init>()V
+  iget-object          v12, v8, Landroidx/media3/exoplayer/hls/playlist/HlsMultivariantPlaylist$Rendition;->url Landroid/net/Uri;
+  invoke-static        v12, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+  move-result-object   v12
+  invoke-virtual       v11, v9, v12, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  iget-object          v9, v8, Landroidx/media3/exoplayer/hls/playlist/HlsMultivariantPlaylist$Rendition;->format Landroidx/media3/common/Format;
+  iget-object          v9, v9, Landroidx/media3/common/Format;->language Ljava/lang/String;
+  const-string         v12, "language"
+  invoke-virtual       v11, v12, v9, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  iget-object          v8, v8, Landroidx/media3/exoplayer/hls/playlist/HlsMultivariantPlaylist$Rendition;->format Landroidx/media3/common/Format;
+  iget-object          v8, v8, Landroidx/media3/common/Format;->label Ljava/lang/String;
+  const-string         v9, "label"
+  invoke-virtual       v11, v9, v8, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  invoke-static        v6, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+  move-result-object   v6
+  invoke-virtual       v2, v6, v11, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  move                 v6, v10
+  goto                 -3dh
+  iget-object          v3, v3, Landroidx/media3/exoplayer/hls/HlsManifest;->multivariantPlaylist Landroidx/media3/exoplayer/hls/playlist/HlsMultivariantPlaylist;
+  iget-object          v3, v3, Landroidx/media3/exoplayer/hls/playlist/HlsMultivariantPlaylist;->baseUri Ljava/lang/String;
+  invoke-virtual       v0, v9, v3, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  invoke-virtual       v0, v7, v2, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  invoke-virtual       v0, v5, v1, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  iput-object          v0, v13, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->fragmentInfo Lorg/json/JSONObject;
+  const-string         v1, "manifestavailable"
+  invoke-virtual       v13, v1, v0, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->executeEvent(Ljava/lang/String; Lorg/json/JSONObject;)V
+  return-void          
+
+=== Lde/motain/iliga/exolib/PlayerExoWebAppInterface; -> availableCaptions()Ljava/lang/String; access=public final
+  new-instance         v0, Lorg/json/JSONArray;
+  invoke-direct        v0, Lorg/json/JSONArray;-><init>()V
+  iget-object          v1, v15, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->exo Lde/motain/iliga/exolib/PlayerExo;
+  if-eqz               v1, +0f7h
+  iget-object          v1, v15, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->fragmentInfo Lorg/json/JSONObject;
+  if-eqz               v1, +01dh
+  invoke-static        v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  const-string         v2, "subtitles"
+  invoke-virtual       v1, v2, Lorg/json/JSONObject;->getJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
+  move-result-object   v1
+  invoke-virtual       v1, Lorg/json/JSONObject;->length()I
+  move-result          v1
+  if-nez               v1, +003h
+  goto                 +ch
+  iget-object          v0, v15, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->fragmentInfo Lorg/json/JSONObject;
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-virtual       v0, v2, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+  move-result-object   v0
+  goto/16              +0d8h
+  new-instance         v1, Ljava/util/concurrent/FutureTask;
+  new-instance         v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface$$ExternalSyntheticLambda4;
+  invoke-direct        v2, v15, Lde/motain/iliga/exolib/PlayerExoWebAppInterface$$ExternalSyntheticLambda4;-><init>(Lde/motain/iliga/exolib/PlayerExoWebAppInterface;)V
+  invoke-direct        v1, v2, Ljava/util/concurrent/FutureTask;-><init>(Ljava/util/concurrent/Callable;)V
+  iget-object          v2, v15, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->mCon Landroid/app/Activity;
+  move-object          v3, v1
+  check-cast           v3, Ljava/lang/Runnable;
+  invoke-virtual       v2, v3, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+  invoke-virtual       v1, Ljava/util/concurrent/FutureTask;->get()Ljava/lang/Object;
+  move-result-object   v1
+  instance-of          v2, v1, Landroidx/media3/exoplayer/hls/HlsManifest;
+  const-string         v3, "label"
+  const-string         v4, "language"
+  const-string         v5, "url"
+  const-string         v6, "id"
+  const/4              v7, 0
+  if-eqz               v2, +04bh
+  iget-object          v1, v15, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->exo Lde/motain/iliga/exolib/PlayerExo;
+  if-eqz               v1, +0b1h
+  invoke-virtual       v1, Lde/motain/iliga/exolib/PlayerExo;->getMediaItem()Landroidx/media3/common/MediaItem;
+  move-result-object   v1
+  if-eqz               v1, +0abh
+  iget-object          v1, v1, Landroidx/media3/common/MediaItem;->localConfiguration Landroidx/media3/common/MediaItem$LocalConfiguration;
+  if-eqz               v1, +0a7h
+  iget-object          v1, v1, Landroidx/media3/common/MediaItem$LocalConfiguration;->subtitleConfigurations Lcom/google/common/collect/ImmutableList;
+  if-eqz               v1, +0a3h
+  check-cast           v1, Ljava/lang/Iterable;
+  invoke-interface     v1, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+  move-result-object   v1
+  invoke-interface     v1, Ljava/util/Iterator;->hasNext()Z
+  move-result          v2
+  if-eqz               v2, +097h
+  invoke-interface     v1, Ljava/util/Iterator;->next()Ljava/lang/Object;
+  move-result-object   v2
+  add-int/lit8         v8, v7, 1
+  if-gez               v7, +005h
+  invoke-static        Lkotlin/collections/CollectionsKt;->throwIndexOverflow()V
+  check-cast           v2, Landroidx/media3/common/MediaItem$SubtitleConfiguration;
+  new-instance         v7, Lorg/json/JSONObject;
+  invoke-direct        v7, Lorg/json/JSONObject;-><init>()V
+  iget-object          v9, v2, Landroidx/media3/common/MediaItem$SubtitleConfiguration;->id Ljava/lang/String;
+  invoke-virtual       v7, v6, v9, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  iget-object          v9, v2, Landroidx/media3/common/MediaItem$SubtitleConfiguration;->uri Landroid/net/Uri;
+  invoke-virtual       v7, v5, v9, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  iget-object          v9, v2, Landroidx/media3/common/MediaItem$SubtitleConfiguration;->language Ljava/lang/String;
+  invoke-virtual       v7, v4, v9, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  iget-object          v2, v2, Landroidx/media3/common/MediaItem$SubtitleConfiguration;->label Ljava/lang/String;
+  invoke-virtual       v7, v3, v2, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  invoke-virtual       v0, v7, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+  move                 v7, v8
+  goto                 -30h
+  instance-of          v1, v1, Landroidx/media3/exoplayer/dash/manifest/DashManifest;
+  if-eqz               v1, +068h
+  new-instance         v1, Ljava/util/concurrent/FutureTask;
+  new-instance         v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface$$ExternalSyntheticLambda5;
+  invoke-direct        v2, v15, Lde/motain/iliga/exolib/PlayerExoWebAppInterface$$ExternalSyntheticLambda5;-><init>(Lde/motain/iliga/exolib/PlayerExoWebAppInterface;)V
+  invoke-direct        v1, v2, Ljava/util/concurrent/FutureTask;-><init>(Ljava/util/concurrent/Callable;)V
+  iget-object          v2, v15, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->mCon Landroid/app/Activity;
+  move-object          v8, v1
+  check-cast           v8, Ljava/lang/Runnable;
+  invoke-virtual       v2, v8, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+  invoke-virtual       v1, Ljava/util/concurrent/FutureTask;->get()Ljava/lang/Object;
+  move-result-object   v1
+  check-cast           v1, Landroidx/media3/common/Tracks;
+  if-eqz               v1, +04eh
+  invoke-virtual       v1, Landroidx/media3/common/Tracks;->getGroups()Lcom/google/common/collect/ImmutableList;
+  move-result-object   v2
+  invoke-virtual       v2, Lcom/google/common/collect/ImmutableList;->size()I
+  move-result          v2
+  move                 v8, v7
+  if-ge                v8, v2, +043h
+  invoke-virtual       v1, Landroidx/media3/common/Tracks;->getGroups()Lcom/google/common/collect/ImmutableList;
+  move-result-object   v9
+  invoke-virtual       v9, v8, Lcom/google/common/collect/ImmutableList;->get(I)Ljava/lang/Object;
+  move-result-object   v9
+  check-cast           v9, Landroidx/media3/common/Tracks$Group;
+  invoke-virtual       v9, Landroidx/media3/common/Tracks$Group;->getType()I
+  move-result          v10
+  const/4              v11, 3
+  if-ne                v10, v11, +02fh
+  iget                 v10, v9, Landroidx/media3/common/Tracks$Group;->length I
+  move                 v11, v7
+  if-ge                v11, v10, +02ah
+  invoke-virtual       v9, v11, Landroidx/media3/common/Tracks$Group;->getTrackFormat(I)Landroidx/media3/common/Format;
+  move-result-object   v12
+  const-string         v13, "getTrackFormat(...)"
+  invoke-static        v12, v13, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  new-instance         v13, Lorg/json/JSONObject;
+  invoke-direct        v13, Lorg/json/JSONObject;-><init>()V
+  iget-object          v14, v12, Landroidx/media3/common/Format;->id Ljava/lang/String;
+  invoke-virtual       v13, v6, v14, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  iget-object          v14, v12, Landroidx/media3/common/Format;->containerMimeType Ljava/lang/String;
+  invoke-virtual       v13, v5, v14, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  iget-object          v14, v12, Landroidx/media3/common/Format;->language Ljava/lang/String;
+  invoke-virtual       v13, v4, v14, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  iget-object          v12, v12, Landroidx/media3/common/Format;->label Ljava/lang/String;
+  invoke-virtual       v13, v3, v12, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  invoke-virtual       v0, v13, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+  add-int/lit8         v11, v11, 1
+  goto                 -29h
+  add-int/lit8         v8, v8, 1
+  goto                 -42h
+  new-instance         v1, Lorg/json/JSONObject;
+  invoke-direct        v1, Lorg/json/JSONObject;-><init>()V
+  const-string         v2, "captions"
+  invoke-virtual       v1, v2, v0, Lorg/json/JSONObject;->put(Ljava/lang/String; Ljava/lang/Object;)Lorg/json/JSONObject;
+  move-result-object   v1
+  const-string         v2, "captionsavailable"
+  invoke-virtual       v15, v2, v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->executeEvent(Ljava/lang/String; Lorg/json/JSONObject;)V
+  invoke-virtual       v0, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+  move-result-object   v0
+  const-string         v1, "toString(...)"
+  invoke-static        v0, v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object; Ljava/lang/String;)V
+  return-object        v0
+
+=== Lde/motain/iliga/exolib/PlayerExoWebAppInterface; -> getCurrentManifest()V access=public final
+  iget-object          v0, v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->exo Lde/motain/iliga/exolib/PlayerExo;
+  if-eqz               v0, +00ch
+  iget-object          v0, v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->mCon Landroid/app/Activity;
+  new-instance         v1, Lde/motain/iliga/exolib/PlayerExoWebAppInterface$$ExternalSyntheticLambda10;
+  invoke-direct        v1, v2, Lde/motain/iliga/exolib/PlayerExoWebAppInterface$$ExternalSyntheticLambda10;-><init>(Lde/motain/iliga/exolib/PlayerExoWebAppInterface;)V
+  invoke-virtual       v0, v1, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+  return-void          

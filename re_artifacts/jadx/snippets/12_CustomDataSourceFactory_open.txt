@@ -1,0 +1,41 @@
+// CustomDataSourceFactory$CustomDataSource.open - scheme 'rawresource' -> RawResourceDataSource, else DefaultHttpDataSource.Factory (no custom UA/headers/TLS in app code)
+// Class: Lde/motain/iliga/exolib/CustomDataSourceFactory$CustomDataSource;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: Factory ctor creates plain DefaultHttpDataSource$Factory.
+
+=== Lde/motain/iliga/exolib/CustomDataSourceFactory$CustomDataSource; -> <init>(Lde/motain/iliga/exolib/CustomDataSourceFactory;)V access=public constructor
+  iput-object          v2, v1, Lde/motain/iliga/exolib/CustomDataSourceFactory$CustomDataSource;->this$0 Lde/motain/iliga/exolib/CustomDataSourceFactory;
+  invoke-direct        v1, Ljava/lang/Object;-><init>()V
+  new-instance         v0, Landroidx/media3/datasource/RawResourceDataSource;
+  invoke-static        v2, Lde/motain/iliga/exolib/CustomDataSourceFactory;->access$getContext$p(Lde/motain/iliga/exolib/CustomDataSourceFactory;)Landroid/content/Context;
+  move-result-object   v2
+  invoke-direct        v0, v2, Landroidx/media3/datasource/RawResourceDataSource;-><init>(Landroid/content/Context;)V
+  iput-object          v0, v1, Lde/motain/iliga/exolib/CustomDataSourceFactory$CustomDataSource;->rawResourceDataSource Landroidx/media3/datasource/RawResourceDataSource;
+  return-void          
+
+=== Lde/motain/iliga/exolib/CustomDataSourceFactory$CustomDataSource; -> open(Landroidx/media3/datasource/DataSpec;)J access=public
+  const-string         v0, "dataSpec"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v0, v3, Landroidx/media3/datasource/DataSpec;->uri Landroid/net/Uri;
+  invoke-virtual       v0, Landroid/net/Uri;->getScheme()Ljava/lang/String;
+  move-result-object   v0
+  const-string         v1, "rawresource"
+  invoke-static        v0, v1, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object; Ljava/lang/Object;)Z
+  move-result          v0
+  if-eqz               v0, +007h
+  iget-object          v0, v2, Lde/motain/iliga/exolib/CustomDataSourceFactory$CustomDataSource;->rawResourceDataSource Landroidx/media3/datasource/RawResourceDataSource;
+  check-cast           v0, Landroidx/media3/datasource/DataSource;
+  goto                 +10h
+  iget-object          v0, v2, Lde/motain/iliga/exolib/CustomDataSourceFactory$CustomDataSource;->this$0 Lde/motain/iliga/exolib/CustomDataSourceFactory;
+  invoke-static        v0, Lde/motain/iliga/exolib/CustomDataSourceFactory;->access$getHttpDataSourceFactory$p(Lde/motain/iliga/exolib/CustomDataSourceFactory;)Landroidx/media3/datasource/HttpDataSource$Factory;
+  move-result-object   v0
+  invoke-interface     v0, Landroidx/media3/datasource/HttpDataSource$Factory;->createDataSource()Landroidx/media3/datasource/HttpDataSource;
+  move-result-object   v0
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  check-cast           v0, Landroidx/media3/datasource/DataSource;
+  iput-object          v0, v2, Lde/motain/iliga/exolib/CustomDataSourceFactory$CustomDataSource;->dataSource Landroidx/media3/datasource/DataSource;
+  invoke-static        v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-interface     v0, v3, Landroidx/media3/datasource/DataSource;->open(Landroidx/media3/datasource/DataSpec;)J
+  move-result-wide     v0
+  return-wide          v0

@@ -1,0 +1,84 @@
+// All @JavascriptInterface methods by bridge object (annotation-verified via DEX annotations_directory_item)
+// Class: (multiple)
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: window.<name> is the addJavascriptInterface name. sendCuesToWebView has only @Signature (NOT JS-exposed).
+
+
+Registration names (addJavascriptInterface const-string in <init>):
+  window.Android            <- FoxxumWebViewInterface (WebViewBuilder.buildWebView)
+  window.ExoPlayer          <- PlayerExoWebAppInterface.<init>
+  window.NPAWExoAdapter     <- NPAWWebViewInterface.<init>
+  window.AndroidIAP         <- AndroidIAP.<init>
+  window.AmazonIAP          <- IapInterface.<init> (created by AmazonIAP)
+  window.AmazonIAPHelper    <- AmazonIAPHelper.<init>
+
+Lde/motain/iliga/exolib/PlayerExoWebAppInterface;
+  @JavascriptInterface addDRMHeader(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+  @JavascriptInterface availableCaptions()Ljava/lang/String;
+  @JavascriptInterface clearVastURI()V
+  @JavascriptInterface executeEvent(Ljava/lang/String; Lorg/json/JSONObject;)V
+  @JavascriptInterface getCurrentManifest()V
+  @JavascriptInterface getCurrentTime()I
+  @JavascriptInterface getDuration()I
+  @JavascriptInterface getSeekRange()Ljava/lang/String;
+  @JavascriptInterface getState()I
+  @JavascriptInterface hide()V
+  @JavascriptInterface initExoPlayer()V
+  @JavascriptInterface isPlaying()Z
+  @JavascriptInterface loadMedia()V
+  @JavascriptInterface loadMedia(Z)V
+  @JavascriptInterface loadSource(Ljava/lang/String; Z Z)V
+  @JavascriptInterface mute()V
+  @JavascriptInterface pause()V
+  @JavascriptInterface play()V
+  @JavascriptInterface release()V
+  @JavascriptInterface seekTo(I)V
+  @JavascriptInterface seekToDefaultPosition()V
+  @JavascriptInterface setAudioTrack(Ljava/lang/String;)V
+  @JavascriptInterface setClosedCaptions(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+  @JavascriptInterface setLicenseUrl(Ljava/lang/String; Ljava/lang/String;)V
+  @JavascriptInterface setPreferredAudioTrack(Ljava/lang/String;)V
+  @JavascriptInterface setPreferredTextTrack(Ljava/lang/String;)V
+  @JavascriptInterface setTextTrack(Ljava/lang/String;)V
+  @JavascriptInterface setVastURI(Ljava/lang/String;)V
+  @JavascriptInterface show()V
+  @JavascriptInterface stop()V
+  @JavascriptInterface toggleSubtitleView(Z)V
+  @JavascriptInterface unmute()V
+
+Lcom/foxxum/webviewlib/javascript/DeviceInterface;
+  @JavascriptInterface close()V
+  @JavascriptInterface getDeviceInfo()Ljava/lang/String;
+
+Lcom/foxxum/webviewlib/FoxxumWebViewInterface;
+  @JavascriptInterface openKeyboard()V
+
+Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;
+  @JavascriptInterface fireInit()V
+  @JavascriptInterface removeAdapter()V
+  @JavascriptInterface setAccount(Ljava/lang/String;)V
+  @JavascriptInterface setAdapter()V
+  @JavascriptInterface setOptions(Ljava/lang/String;)V
+
+Lcom/foxxum/androidiap/AndroidIAP;
+  @JavascriptInterface getAmazonCurrency()Ljava/lang/String;
+  @JavascriptInterface getCurrencyCode()Ljava/lang/String;
+  @JavascriptInterface getCurrencySymbol()Ljava/lang/String;
+  @JavascriptInterface getPrice()Ljava/lang/String;
+  @JavascriptInterface handlePurchases(Lcom/android/billingclient/api/Purchase; Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+  @JavascriptInterface processProducts(Ljava/lang/String;)V
+  @JavascriptInterface startConnection()V
+  @JavascriptInterface startPurchase(Ljava/lang/String;)V
+
+Lcom/foxxum/amazoniap/IapInterface;
+  @JavascriptInterface addSku(Ljava/lang/String;)V
+  @JavascriptInterface checkSavedSkus()V
+  @JavascriptInterface checkSku(Ljava/lang/String;)V
+  @JavascriptInterface checkSkus([Ljava/lang/String;)V
+  @JavascriptInterface purchaseSku(Ljava/lang/String;)V
+  @JavascriptInterface removeSku(Ljava/lang/String;)V
+  @JavascriptInterface restorePurchases()V
+
+Lde/motain/iliga/AmazonIAPHelper;
+  @JavascriptInterface getAmazonCurrency()Ljava/lang/String;

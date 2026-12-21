@@ -1,0 +1,107 @@
+// NPAWWebViewInterface.<init> registers 'NPAWExoAdapter', accountCode='onefootball'; setOptions (Gson JSON -> Bundle -> AnalyticsOptions) + setAdapter$lambda$0 (NpawPluginProvider.initialize + Media3ExoPlayerAdapter)
+// Class: Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;
+// DEX: re_artifacts/decoded/classes2.dex
+// Tool: androguard 4.1.4 Dalvik disassembly (scripts/dump_snippets.py), 2026-12-21
+// Note: JS side: window.NPAWExoAdapter.setAccount('onefootball') (main bundle).
+
+=== Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface; -> <init>(Landroid/webkit/WebView; Landroid/content/Context; Lde/motain/iliga/exolib/PlayerExoWebAppInterface;)V access=public constructor
+  const-string         v0, "mWebView"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "mContext"
+  invoke-static        v4, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  const-string         v0, "exoInterface"
+  invoke-static        v5, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  invoke-direct        v2, Ljava/lang/Object;-><init>()V
+  iput-object          v4, v2, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->mContext Landroid/content/Context;
+  iput-object          v5, v2, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->exoInterface Lde/motain/iliga/exolib/PlayerExoWebAppInterface;
+  new-instance         v5, Lcom/npaw/core/options/AnalyticsOptions;
+  const/4              v0, 0
+  const/4              v1, 1
+  invoke-direct        v5, v0, v1, v0, Lcom/npaw/core/options/AnalyticsOptions;-><init>(Lcom/npaw/core/options/AnalyticsOptions$Builder; I Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+  iput-object          v5, v2, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->npawOptions Lcom/npaw/core/options/AnalyticsOptions;
+  const-string         v5, "null cannot be cast to non-null type android.app.Activity"
+  invoke-static        v4, v5, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object; Ljava/lang/String;)V
+  check-cast           v4, Landroid/app/Activity;
+  iput-object          v4, v2, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->mActivity Landroid/app/Activity;
+  const-string         v4, "onefootball"
+  iput-object          v4, v2, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->accountCode Ljava/lang/String;
+  const-string         v4, "NPAWExoAdapter"
+  invoke-virtual       v3, v2, v4, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object; Ljava/lang/String;)V
+  return-void          
+
+=== Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface; -> setAdapter$lambda$0(Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;)V access=private static final
+  const-string         v0, "this$0"
+  invoke-static        v10, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  iget-object          v0, v10, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->exoInterface Lde/motain/iliga/exolib/PlayerExoWebAppInterface;
+  invoke-virtual       v0, Lde/motain/iliga/exolib/PlayerExoWebAppInterface;->getExo()Lde/motain/iliga/exolib/PlayerExo;
+  move-result-object   v0
+  if-eqz               v0, +007h
+  invoke-virtual       v0, Lde/motain/iliga/exolib/PlayerExo;->getPlayer()Landroidx/media3/exoplayer/ExoPlayer;
+  move-result-object   v0
+  goto                 +2h
+  const/4              v0, 0
+  iget-object          v1, v10, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->npawPlugin Lcom/npaw/NpawPlugin;
+  if-nez               v1, +01fh
+  iget-object          v2, v10, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->accountCode Ljava/lang/String;
+  if-eqz               v2, +01bh
+  invoke-static        v2, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  iget-object          v3, v10, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->mActivity Landroid/app/Activity;
+  iget-object          v4, v10, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->npawOptions Lcom/npaw/core/options/AnalyticsOptions;
+  const/16             v8, 56
+  const/4              v9, 0
+  const/4              v5, 0
+  const/4              v6, 0
+  const/4              v7, 0
+  invoke-static/range  v2 ... v9, Lcom/npaw/NpawPluginProvider;->initialize$default(Ljava/lang/String; Landroid/app/Activity; Lcom/npaw/core/options/AnalyticsOptions; Lcom/npaw/balancer/BalancerOptions; Lcom/npaw/diagnostics/DiagnosticOptions; Lcom/npaw/core/util/extensions/Log$Level; I Ljava/lang/Object;)V
+  invoke-static        Lcom/npaw/NpawPluginProvider;->getInstance()Lcom/npaw/NpawPlugin;
+  move-result-object   v1
+  invoke-static        v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  iput-object          v1, v10, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->npawPlugin Lcom/npaw/NpawPlugin;
+  if-eqz               v0, +022h
+  iget-object          v1, v10, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->videoAdapter Lcom/npaw/analytics/video/VideoAdapter;
+  if-nez               v1, +01eh
+  iget-object          v1, v10, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->npawPlugin Lcom/npaw/NpawPlugin;
+  invoke-static        v1, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-virtual       v1, Lcom/npaw/NpawPlugin;->videoBuilder()Lcom/npaw/NpawPlugin$VideoBuilder;
+  move-result-object   v1
+  new-instance         v2, Lcom/npaw/media3/exoplayer/Media3ExoPlayerAdapter;
+  iget-object          v3, v10, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->mContext Landroid/content/Context;
+  invoke-direct        v2, v3, v0, Lcom/npaw/media3/exoplayer/Media3ExoPlayerAdapter;-><init>(Landroid/content/Context; Landroidx/media3/exoplayer/ExoPlayer;)V
+  check-cast           v2, Lcom/npaw/analytics/video/player/PlayerAdapter;
+  invoke-virtual       v1, v2, Lcom/npaw/NpawPlugin$VideoBuilder;->setPlayerAdapter(Lcom/npaw/analytics/video/player/PlayerAdapter;)Lcom/npaw/NpawPlugin$VideoBuilder;
+  move-result-object   v0
+  invoke-virtual       v0, Lcom/npaw/NpawPlugin$VideoBuilder;->build()Lcom/npaw/analytics/video/VideoAdapter;
+  move-result-object   v0
+  iput-object          v0, v10, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->videoAdapter Lcom/npaw/analytics/video/VideoAdapter;
+  return-void          
+
+=== Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface; -> setOptions(Ljava/lang/String;)V access=public final
+  const-string         v0, "jsonString"
+  invoke-static        v3, v0, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object; Ljava/lang/String;)V
+  new-instance         v0, Ljava/lang/StringBuilder;
+  const-string         v1, "setOptions called: "
+  invoke-direct        v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+  invoke-virtual       v0, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  move-result-object   v0
+  invoke-virtual       v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+  move-result-object   v0
+  const-string         v1, "NPAWAdapter"
+  invoke-static        v1, v0, Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I
+  invoke-static        v3, Lcom/google/gson/JsonParser;->parseString(Ljava/lang/String;)Lcom/google/gson/JsonElement;
+  move-result-object   v3
+  invoke-virtual       v3, Lcom/google/gson/JsonElement;->getAsJsonObject()Lcom/google/gson/JsonObject;
+  move-result-object   v3
+  invoke-static        v3, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-static        v3, Lde/motain/iliga/exolib/npaw_analytics/helpers/GsonParseKt;->convertGsonObjectToBundle(Lcom/google/gson/JsonObject;)Landroid/os/Bundle;
+  move-result-object   v3
+  invoke-static        v3, Lde/motain/iliga/exolib/npaw_analytics/helpers/GsonParseKt;->getAnalyticsOptionsFromBundle(Landroid/os/Bundle;)Lcom/npaw/core/options/AnalyticsOptions;
+  move-result-object   v3
+  iput-object          v3, v2, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->npawOptions Lcom/npaw/core/options/AnalyticsOptions;
+  iget-object          v3, v2, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->npawPlugin Lcom/npaw/NpawPlugin;
+  if-eqz               v3, +00eh
+  invoke-static        v3, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+  invoke-virtual       v3, Lcom/npaw/NpawPlugin;->getAnalyticsOptions()Lcom/npaw/core/options/AnalyticsOptions;
+  move-result-object   v3
+  iget-object          v0, v2, Lde/motain/iliga/exolib/npaw_analytics/NPAWWebViewInterface;->npawOptions Lcom/npaw/core/options/AnalyticsOptions;
+  invoke-static        v3, v0, Lde/motain/iliga/exolib/npaw_analytics/helpers/GsonParseKt;->updateAnalyticsOptions(Lcom/npaw/core/options/AnalyticsOptions; Lcom/npaw/core/options/AnalyticsOptions;)V
+  return-void          
